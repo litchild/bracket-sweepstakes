@@ -45,7 +45,6 @@ function fanTag(root, cnTeam) {
 function renderLive() {
   const N = pilot.board.length;
   $("liveWord").textContent = locked() ? "Closed" : "Open";
-  $("eyeTxt").textContent = "March Madness 2026";
   if (S.dbState === "connecting") { $("liveN").textContent = "–"; $("liveL").textContent = "Connecting…"; }
   else if (S.dbState === "off") { $("liveN").textContent = "–"; $("liveL").textContent = "Shared entries unavailable here"; }
   else { $("liveN").textContent = fmt(N); $("liveL").textContent = `bracket${N === 1 ? "" : "s"} entered`; }

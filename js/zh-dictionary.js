@@ -1,6 +1,11 @@
 // English interface strings and their Simplified Chinese translations.
 const ZH_COPY = Object.fromEntries(`
-One shot to win 500 RMB · Bracket Sweepstakes|大学篮球预测挑战 · 赢取500元
+March Madness 2027 · 50,000 RMB Bracket Challenge|2027 疯狂三月 · 50,000元篮球预测挑战
+Play the 500 RMB friends pilot. The 50,000 RMB challenge opens when March Madness begins in March 2027.|好友热身赛奖金为500元。2027年3月，疯狂三月开赛时，50,000元大奖挑战正式开启。
+March Madness 2027|2027 疯狂三月
+Tournament prize|赛事大奖
+The challenge opens when March Madness tips off in March 2027.|2027年3月，疯狂三月开赛时，大奖挑战正式开启。
+View pilot bracket|查看热身赛对阵表
 Language|语言
 Open|报名中
 March Madness 2026|2026 疯狂三月
@@ -30,7 +35,7 @@ Move them forward|让胜者晋级
 Your winners meet in the next round.|你选出的胜者将在下一轮相遇。
 Pick your champion|选出冠军
 Keep choosing until one team remains.|逐轮选择，直到只剩一支球队。
-Win 500 RMB|赢取500元
+Friends pilot · 500 RMB|好友热身赛 · 500元
 Enter your bracket free and follow your score.|免费提交预测，在排行榜上查看成绩。
 Try a 3-pick bracket →|先试选三场 →
 Ready? Make my picks →|开始正式预测 →
@@ -138,7 +143,7 @@ Your standing|我的排名
 Refresh standings|刷新排行榜
 Submitted brackets are saved online. Your nickname and score appear on the leaderboard. We count visits, starts and completions.|提交后的预测将在线保存，昵称和成绩会显示在排行榜。网站统计访问量、开始预测和完成预测的次数。
 2026 tournament field. Chinese player roster information from Sina Sports, 2026–27. School marks and player photos belong to their respective owners.|参赛球队取自2026年赛事，中国球员名单来自新浪体育2026–27赛季报道。校徽及球员照片归各权利人所有。
-Submit your bracket|提交我的预测
+Submit your pilot bracket|提交好友热身赛预测
 Leaderboard nickname|排行榜昵称
 Your nickname will be public. You can update this entry on this browser until the deadline.|昵称将公开显示。截止前可在本浏览器修改并重新提交。
 Save my entry|确认提交

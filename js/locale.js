@@ -71,6 +71,8 @@ function syncLanguage(){
   document.documentElement.lang=useChinese?'zh-CN':'en-US';
   languageLinks.forEach(a=>a.setAttribute('aria-current',(a.lang==='zh-CN')===useChinese?'true':'false'));
   translateNode(document.documentElement);
+  const description=document.querySelector('meta[name=description]');
+  if(description)translateValue(description,'content',description.content,v=>{description.content=v;});
   const hand=document.querySelector('.court-art img');
   if(hand)hand.src=useChinese?'images/your-turn-zh.svg':'images/your-turn.svg';
 }
