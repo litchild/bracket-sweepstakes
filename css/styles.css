@@ -1365,3 +1365,14 @@ html:lang(zh) .j-num { line-height:.9; }
 .random-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .random-actions .btn { min-height: 48px; padding-left: 20px; padding-right: 20px; font-size: 15px; }
 .refill span { display: inline-block; margin-right: 2px; font-size: 17px; line-height: 1; }
+
+/* Keep the December entry and its status together below the March announcement. */
+.pilot-invite { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; width:fit-content; max-width:100%; margin-top:16px; padding-top:12px; border-top:1px solid rgba(255,255,255,.3); }
+.pilot-invite-copy { display:grid; gap:3px; }
+.pilot-invite-copy strong { font-size:1rem; }
+.pilot-invite-copy > span { font-size:.875rem; color:#e3e5e8; }
+@media (max-width:600px) {
+  .pilot-invite { gap:8px 12px; }
+  .pilot-invite .hero-cta { font-size:1rem; }
+  .tournament-hero .money-hook { font-size:.9375rem; max-width:30em; }
+}

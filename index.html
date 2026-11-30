@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>One shot to win 500 RMB · Bracket Sweepstakes</title>
-<meta name="description" content="Build your March Madness bracket, follow the schools behind your favorite NBA players, and pick your champion.">
-<link rel="stylesheet" href="css/styles.css?v=friends">
+<title>March Madness 2027 · 50,000 RMB Bracket Challenge</title>
+<meta name="description" content="Play the 500 RMB friends pilot. The 50,000 RMB challenge opens when March Madness begins in March 2027.">
+<link rel="stylesheet" href="css/styles.css?v=marchprize">
 </head>
 <body>
 <header class="hero tournament-hero">
@@ -16,11 +16,13 @@
   <nav class="lang-switch" aria-label="Language"><a lang="zh-CN" href="?lang=zh">中文</a><a lang="en-US" href="?lang=en">EN</a></nav>
   <div class="wrap hero-in">
     <div>
-      <div class="eyebrow"><span class="live" id="liveBadge"><i></i><span id="liveWord">Open</span></span><span id="eyeTxt">March Madness 2026</span></div>
-      <h1 class="title"><span class="t-name">Bracket Sweepstakes</span><span class="jackpot"><span class="j-win">One shot to win</span><span class="j-num">500</span><span class="j-cur">RMB</span></span></h1>
-      <p class="money-hook">Free entry · December 2, 23:59 Beijing time</p>
-      <div class="prize-row">
-        <button class="hero-cta" type="button" data-go="bracket">Make your picks</button>
+      <div class="eyebrow">March Madness 2027</div>
+      <h1 class="title"><span class="t-name">Bracket Sweepstakes</span><span class="jackpot"><span class="j-win">Tournament prize</span><span class="j-num">50,000</span><span class="j-cur">RMB</span></span></h1>
+      <p class="money-hook">The challenge opens when March Madness tips off in March 2027.</p>
+      <div class="pilot-invite">
+        <div class="pilot-invite-copy"><strong>Friends pilot · 500 RMB</strong><span>Free entry · December 2, 23:59 Beijing time</span></div>
+        <span class="live" id="liveBadge"><i></i><span id="liveWord">Open</span></span>
+        <button class="hero-cta" type="button" data-go="bracket">View pilot bracket</button>
       </div>
     </div>
     <div class="count" aria-live="polite"><div class="n" id="liveN">–</div><div class="l" id="liveL">Connecting…</div></div>
@@ -51,7 +53,7 @@
         <div class="bracket-explainer">
           <h3>What is a bracket?</h3>
           <p>A bracket is your prediction of every game's winner, from the first round to the champion.</p>
-          <ol class="pick-steps"><li><span>1</span><div><b>Tap your winner</b><small>Choose one team in each pair.</small></div></li><li><span>2</span><div><b>Move them forward</b><small>Your winners meet in the next round.</small></div></li><li><span>3</span><div><b>Pick your champion</b><small>Keep choosing until one team remains.</small></div></li><li class="step-prize"><span>4</span><div><b>Win 500 RMB</b><small>Enter your bracket free and follow your score.</small></div></li></ol>
+          <ol class="pick-steps"><li><span>1</span><div><b>Tap your winner</b><small>Choose one team in each pair.</small></div></li><li><span>2</span><div><b>Move them forward</b><small>Your winners meet in the next round.</small></div></li><li><span>3</span><div><b>Pick your champion</b><small>Keep choosing until one team remains.</small></div></li><li class="step-prize"><span>4</span><div><b>Friends pilot · 500 RMB</b><small>Enter your bracket free and follow your score.</small></div></li></ol>
           <div class="welcome-actions"><button class="btn red" type="button" id="tryMini">Try a 3-pick bracket →</button><button class="link" type="button" data-go="bracket">Ready? Make my picks →</button></div>
           <p class="sub beginner-note">No team knowledge needed. Try it below.</p>
         </div>
@@ -181,13 +183,13 @@
 
 <footer><div class="wrap"><p>Submitted brackets are saved online. Your nickname and score appear on the leaderboard. We count visits, starts and completions.</p>2026 tournament field. Chinese player roster information from Sina Sports, 2026–27. School marks and player photos belong to their respective owners.</div></footer>
 
-<dialog id="entryDialog" class="team-dialog pilot-dialog"><form id="entryForm"><h2>Submit your bracket</h2><label for="pilotName">Leaderboard nickname</label><input id="pilotName" required maxlength="32" autocomplete="nickname"><p class="sub">Your nickname will be public. You can update this entry on this browser until the deadline.</p><p id="entryError" role="alert"></p><button class="btn red" type="submit">Save my entry</button> <button class="btn" type="button" id="entryCancel">Cancel</button></form></dialog>
+<dialog id="entryDialog" class="team-dialog pilot-dialog"><form id="entryForm"><h2>Submit your pilot bracket</h2><label for="pilotName">Leaderboard nickname</label><input id="pilotName" required maxlength="32" autocomplete="nickname"><p class="sub">Your nickname will be public. You can update this entry on this browser until the deadline.</p><p id="entryError" role="alert"></p><button class="btn red" type="submit">Save my entry</button> <button class="btn" type="button" id="entryCancel">Cancel</button></form></dialog>
 <dialog id="teamDialog" class="team-dialog" aria-labelledby="teamDialogTitle"><div class="profile-topbar"><button type="button" class="dialog-close" id="teamDialogClose" aria-label="Close profile">×</button></div><div id="teamDialogBody"></div></dialog>
 <div id="teamPeek" class="team-peek" role="tooltip" hidden></div>
 
 <div class="bar">
   <div class="wrap">
-    <div class="prog"><div class="t"><span class="bar-prize">Win 500 RMB</span><span id="pT">0 of 63 picked</span><span class="msg" id="sMsg" aria-live="polite"></span></div><div class="meter"><i id="pM"></i></div><div class="s" id="pS"></div></div>
+    <div class="prog"><div class="t"><span class="bar-prize">Friends pilot · 500 RMB</span><span id="pT">0 of 63 picked</span><span class="msg" id="sMsg" aria-live="polite"></span></div><div class="meter"><i id="pM"></i></div><div class="s" id="pS"></div></div>
     <button class="enter" id="btnEnter" disabled>Enter free</button>
   </div>
 </div>
@@ -200,7 +202,7 @@
   <button type="button" data-go="standings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11h5v10M10 21V4h5v17M15 21V8h5v13"/></svg><span>Leaderboard</span></button>
 </nav>
 
-<script src="js/zh-dictionary.js"></script>
+<script src="js/zh-dictionary.js?v=marchprize"></script>
 <script src="js/logic.js"></script>
 <script src="js/profiles.js"></script>
 <script src="js/players.js"></script>
@@ -212,7 +214,7 @@
 <script src="js/discovery.js?v=tournament-banner"></script>
 <script src="js/remote.js"></script>
 <script src="js/pilot-client.js"></script>
-<script src="js/app.js?v=friends"></script>
-<script src="js/locale.js"></script>
+<script src="js/app.js?v=marchprize"></script>
+<script src="js/locale.js?v=marchprize"></script>
 </body>
 </html>

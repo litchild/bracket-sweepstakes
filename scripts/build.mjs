@@ -14,5 +14,5 @@ const lookup=value=>copy[value.trim().replaceAll('&amp;','&')] || value;
 let page=readFileSync('index.html','utf8');
 page=page.replace(/>([^<>]+)</g,(whole,text)=>'>'+lookup(text)+'<')
   .replace(/(aria-label|placeholder|alt)="([^"]+)"/g,(_,attr,value)=>attr+'="'+lookup(value)+'"')
-  .replace(/(<meta name="description" content=")[^"]+/, '$1预测63场美国大学篮球比赛，和朋友争夺500元奖金，查看你的实时排名。');
+  .replace(/(<meta name="description" content=")([^"]+)/, (_,prefix,value)=>prefix+lookup(value));
 writeFileSync(target+'/index.html',page);
