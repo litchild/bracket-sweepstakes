@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>March Madness 2027 · 50,000 RMB Bracket Challenge</title>
-<meta name="description" content="Play the 500 RMB friends pilot. The 50,000 RMB challenge opens when March Madness begins in March 2027.">
-<link rel="stylesheet" href="css/styles.css?v=marchprize">
+<meta name="description" content="One shot to win 50,000 RMB when March Madness starts in March 2027. Enter the separate 500 RMB friends challenge by December 2.">
+<link rel="stylesheet" href="css/styles.css?v=friendsection">
 </head>
 <body>
 <header class="hero tournament-hero">
@@ -17,15 +17,9 @@
   <div class="wrap hero-in">
     <div>
       <div class="eyebrow">March Madness 2027</div>
-      <h1 class="title"><span class="t-name">Bracket Sweepstakes</span><span class="jackpot"><span class="j-win">Tournament prize</span><span class="j-num">50,000</span><span class="j-cur">RMB</span></span></h1>
-      <p class="money-hook">The challenge opens when March Madness tips off in March 2027.</p>
-      <div class="pilot-invite">
-        <div class="pilot-invite-copy"><strong>Friends pilot · 500 RMB</strong><span>Free entry · December 2, 23:59 Beijing time</span></div>
-        <span class="live" id="liveBadge"><i></i><span id="liveWord">Open</span></span>
-        <button class="hero-cta" type="button" data-go="bracket">View pilot bracket</button>
-      </div>
+      <h1 class="title"><span class="t-name">Bracket Sweepstakes</span><span class="jackpot"><span class="j-win">One shot to win</span><span class="j-num">50,000</span><span class="j-cur">RMB</span></span></h1>
+      <p class="money-hook">Free entry opens when March Madness tips off in March 2027.</p>
     </div>
-    <div class="count" aria-live="polite"><div class="n" id="liveN">–</div><div class="l" id="liveL">Connecting…</div></div>
   </div>
 </header>
 
@@ -104,9 +98,21 @@
 
     <!-- ===== My bracket ===== -->
     <section class="view" id="v-bracket">
+      <section class="pilot-section" id="friends-pilot" aria-labelledby="pilotHeading">
+        <div class="pilot-copy">
+          <div class="pilot-meta"><span>December warm-up</span><span class="live" id="liveBadge"><span id="liveWord">Open</span></span></div>
+          <h2 class="sec-h" id="pilotHeading">500 RMB Friends Challenge</h2>
+          <p>Pick all 63 winners for free. The bracket closest to the organizer’s picks wins.</p>
+          <p class="pilot-deadline"><time datetime="2026-12-02T23:59:00+08:00">Entry deadline · December 2, 23:59 Beijing time</time></p>
+        </div>
+        <div class="pilot-actions">
+          <a class="btn red" id="pilotCta" href="#pilot-picks">Enter the challenge</a>
+          <div class="pilot-count" aria-live="polite"><strong id="liveN">–</strong> <span id="liveL">Connecting…</span></div>
+        </div>
+      </section>
       <div class="card">
         <div class="bhead">
-          <h2 class="sec-h">Your bracket</h2>
+          <h2 class="sec-h" id="pilot-picks" tabindex="-1">Your bracket</h2>
           <div class="bhead-r">
             <div class="seg view-seg" role="group" aria-label="Bracket view"><button type="button" data-view="full" aria-pressed="true">Full bracket</button><button type="button" data-view="rounds" aria-pressed="false">Round by round</button></div>
             <div class="shot-meter" id="shotMeter" role="progressbar" aria-label="Bracket completion" aria-valuemin="0" aria-valuemax="63" aria-valuenow="0"><span class="prog-mini" id="progMini">0 / 63</span><span class="shot-meter-track" aria-hidden="true"><i></i></span></div>
@@ -189,7 +195,7 @@
 
 <div class="bar">
   <div class="wrap">
-    <div class="prog"><div class="t"><span class="bar-prize">Friends pilot · 500 RMB</span><span id="pT">0 of 63 picked</span><span class="msg" id="sMsg" aria-live="polite"></span></div><div class="meter"><i id="pM"></i></div><div class="s" id="pS"></div></div>
+    <div class="prog"><div class="t"><span class="bar-prize">Friends challenge</span><span id="pT">0 of 63 picked</span><span class="msg" id="sMsg" aria-live="polite"></span></div><div class="meter"><i id="pM"></i></div><div class="s" id="pS"></div></div>
     <button class="enter" id="btnEnter" disabled>Enter free</button>
   </div>
 </div>
@@ -202,7 +208,7 @@
   <button type="button" data-go="standings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11h5v10M10 21V4h5v17M15 21V8h5v13"/></svg><span>Leaderboard</span></button>
 </nav>
 
-<script src="js/zh-dictionary.js?v=marchprize"></script>
+<script src="js/zh-dictionary.js?v=friendsection"></script>
 <script src="js/logic.js"></script>
 <script src="js/profiles.js"></script>
 <script src="js/players.js"></script>
@@ -214,7 +220,7 @@
 <script src="js/discovery.js?v=tournament-banner"></script>
 <script src="js/remote.js"></script>
 <script src="js/pilot-client.js"></script>
-<script src="js/app.js?v=marchprize"></script>
-<script src="js/locale.js?v=marchprize"></script>
+<script src="js/app.js?v=friendsection"></script>
+<script src="js/locale.js?v=friendsection"></script>
 </body>
 </html>

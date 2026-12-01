@@ -258,6 +258,7 @@ function renderBar() {
   $("pM").style.width = `${(n / 63) * 100}%`;
   const btn = $("btnEnter");
   const same = pilot.mine && encode(pilot.mine.picks) === encode(S.picks) && n === 63;
+  $("pilotCta").textContent = same ? "View my submitted bracket" : locked() ? "View pilot bracket" : n ? "Continue my bracket" : "Enter the challenge";
   $("pS").textContent = locked() ? "Entries closed" : same ? "Your entry is saved online." : "Complete all 63 picks to enter.";
   btn.textContent = locked() ? "Closed" : same ? "Entered" : pilot.mine ? "Update entry" : "Enter free";
   btn.disabled = locked() || S.busy || n < 63 || same;

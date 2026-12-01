@@ -77,7 +77,9 @@ function syncLanguage(){
   if(hand)hand.src=useChinese?'images/your-turn-zh.svg':'images/your-turn.svg';
 }
 languageLinks.forEach(a=>a.addEventListener('click',e=>{
-  e.preventDefault();useChinese=a.lang==='zh-CN';history.replaceState(null,'',a.href);syncLanguage();
+  e.preventDefault();useChinese=a.lang==='zh-CN';
+  const url=new URL(location.href);url.searchParams.set('lang',useChinese?'zh':'en');
+  history.replaceState(null,'',url);syncLanguage();
 }));
 syncLanguage();
 new MutationObserver(records=>{

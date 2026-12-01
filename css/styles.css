@@ -1366,13 +1366,26 @@ html:lang(zh) .j-num { line-height:.9; }
 .random-actions .btn { min-height: 48px; padding-left: 20px; padding-right: 20px; font-size: 15px; }
 .refill span { display: inline-block; margin-right: 2px; font-size: 17px; line-height: 1; }
 
-/* Keep the December entry and its status together below the March announcement. */
-.pilot-invite { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; width:fit-content; max-width:100%; margin-top:16px; padding-top:12px; border-top:1px solid rgba(255,255,255,.3); }
-.pilot-invite-copy { display:grid; gap:3px; }
-.pilot-invite-copy strong { font-size:1rem; }
-.pilot-invite-copy > span { font-size:.875rem; color:#e3e5e8; }
+/* The March banner promotes the tournament. The December entry has its own destination. */
+.pilot-section {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:20px 36px; padding:clamp(18px,3vw,32px); scroll-margin-top:70px;
+  background:var(--surface); border:1px solid var(--line); border-left:5px solid var(--red); border-radius:14px;
+}
+.pilot-copy { flex:1 1 22rem; }
+.pilot-meta { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:.875rem; font-weight:700; }
+.pilot-meta .live { background:var(--ink); color:var(--surface); letter-spacing:normal; }
+.pilot-copy h2 { margin:8px 0; font-size:clamp(1.5rem,3.2vw,2.5rem); }
+.pilot-copy p { margin:0; font-size:1rem; }
+.pilot-copy .pilot-deadline { margin-top:6px; color:var(--muted); font-size:.9375rem; }
+.pilot-actions { display:grid; justify-items:center; gap:8px; }
+.pilot-actions a { display:inline-grid; place-items:center; min-height:44px; padding-inline:22px; text-decoration:none; }
+.pilot-actions a:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+.pilot-count { color:var(--muted); font-size:.875rem; }
+#pilot-picks { scroll-margin-top:76px; }
 @media (max-width:600px) {
-  .pilot-invite { gap:8px 12px; }
-  .pilot-invite .hero-cta { font-size:1rem; }
-  .tournament-hero .money-hook { font-size:.9375rem; max-width:30em; }
+  body[data-page="bracket"] .tournament-hero .jackpot { font-size:clamp(54px,15vw,78px); }
+  .tournament-hero .money-hook { font-size:.9375rem; max-width:min(75%,24rem); }
+  .pilot-section, #pilot-picks { scroll-margin-top:14px; }
+  .pilot-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; }
 }

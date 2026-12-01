@@ -1,7 +1,7 @@
 # Friends pilot (current public website)
 
 The public pilot on the existing Netlify project supersedes the older prototype notes below.
-The root opens in Simplified Chinese. The top-right switch offers US English. The friends prize is 500 RMB. The homepage separately announces a 50,000 RMB tournament challenge that opens when March Madness starts in March 2027. The December entry form and leaderboard apply only to the friends pilot.
+The root opens in Simplified Chinese. The top-right switch offers US English. The photo banner leads with the original “One shot to win” 50,000 RMB promotion, opening when March Madness starts in March 2027. The separate December friends challenge at `/#friends-pilot` has the 500 RMB prize, entry deadline, bracket link and submitted count. Its form and leaderboard use the existing pilot store. The protected organizer dashboard is at `/organizer/`.
 School names stay in English in both languages (requested November 27, 2026); `SCHOOL_ZH` in `js/zh-dictionary.js`
 holds each school's Chinese name, shown under the English name in its team profile. Never add school names to
 `ZH_COPY`. The 中 badge carries `translate="no"` so browser page translation leaves it alone.
