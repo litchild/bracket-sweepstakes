@@ -1,13 +1,13 @@
 // English interface strings and their Simplified Chinese translations.
 const ZH_COPY = Object.fromEntries(`
 March Madness 2027 · 50,000 RMB Bracket Challenge|2027 疯狂三月 · 50,000元篮球预测挑战
-One shot to win 50,000 RMB when March Madness starts in March 2027. Enter the separate 500 RMB friends challenge by December 2.|2027年3月，参加疯狂三月预测挑战，赢取50,000元大奖。另有500元好友挑战赛，12月2日报名截止。
+One shot to win 50,000 RMB when March Madness starts in March 2027. Play Bracket Battle with friends for 500 yuan by December 2.|2027年3月，参加疯狂三月预测挑战，赢取50,000元大奖。好友预测擂台赛奖金为500元，12月2日报名截止。
 March Madness 2027|2027 疯狂三月
 Free entry opens when March Madness tips off in March 2027.|2027年3月，疯狂三月开赛时即可免费参加。
-December warm-up|12月热身赛
-500 RMB Friends Challenge|500元好友挑战赛
-Pick all 63 winners for free. The bracket closest to the organizer’s picks wins.|免费预测全部63场比赛，猜中主办方赛果最多的人赢得奖金。
-Entry deadline · December 2, 23:59 Beijing time|报名截止：北京时间12月2日23:59
+500 yuan prize|奖金 500 元
+Bracket Battle|好友预测擂台赛
+Pick all 63 games with friends. The closest match to the organizer’s bracket wins.|和好友一起预测63场比赛，猜中主办方设定赛果最多的人获胜。
+Closes Dec 2 at 23:59 Beijing time|北京时间12月2日 23:59 截止
 Enter the challenge|参加挑战
 Continue my bracket|继续我的预测
 View my submitted bracket|查看已提交的预测
@@ -41,7 +41,7 @@ Move them forward|让胜者晋级
 Your winners meet in the next round.|你选出的胜者将在下一轮相遇。
 Pick your champion|选出冠军
 Keep choosing until one team remains.|逐轮选择，直到只剩一支球队。
-Friends pilot · 500 RMB|好友热身赛 · 500元
+Submit your bracket|提交你的预测
 Enter your bracket free and follow your score.|免费提交预测，在排行榜上查看成绩。
 Try a 3-pick bracket →|先试选三场 →
 Ready? Make my picks →|开始正式预测 →
@@ -75,19 +75,19 @@ Meet the teams first →|先看看球队 →
 Rules|比赛规则
 Your bracket begins with 64 teams after the opening games. Teams advance through the Round of 64, Round of 32, Sweet 16, Elite 8, Final Four, and championship.|预测从64强开始，依次经过32强、16强、8强、半决赛和决赛。
 Pick a winner for every game. Changing a winner clears later picks that depend on that team.|每场选一队。更改前一轮的胜者后，相关的后续场次需要重新选择。
-One entry per person. Pick all 63 winners by December 2, 2026 at 23:59 Beijing time. Each match with the organizer’s result bracket earns one point. The highest score wins the 500 RMB pilot prize. Tied scores share a rank.|每人限交一份。请在北京时间2026年12月2日23:59前选完63场。每猜中主办方设定的一场赛果得1分，最高分赢得500元奖金，同分并列。
+One entry per person. Pick all 63 winners by December 2, 2026 at 23:59 Beijing time. Each match with the organizer’s result bracket earns one point. The highest score wins the 500 yuan Bracket Battle prize. Tied scores share a rank.|每人限交一份。请在北京时间2026年12月2日23:59前选完63场。每猜中主办方设定的一场赛果得1分，最高分赢得500元奖金，同分并列。
 Find your connection|从熟悉的球星开始
 Discover your team|发现你的球队
 NBA stars|NBA球星
 Draft watch|选秀观察
 History|历届赛事
 NBA stars and their schools|NBA球星与母校
-The schools behind the stars|球星的大学时代
-You know their names.|你认识这些球星，
-Meet their schools.|也来认识他们的母校。
-Find a familiar face. Follow his college team.|找到熟悉的球星，看看他的母校。
+Before the NBA|球星的大学时代
+Tap a star to explore his college and follow its team in your bracket.|点选球星，了解他的母校，再预测这支校队能走多远。
+Tatum|塔图姆
+Booker|布克
+Durant|杜兰特
 Featured alumni school connections|精选球星与母校
-NBA alumni. Your bracket follows each school’s current college team.|这些球星曾就读于这些大学。参赛的是学校本届的校队。
 Player, college or NBA team|球员、大学或NBA球队
 Try Jordan, Duke or Celtics|试试 Jordan、Duke或凯尔特人
 Explore a school|选择大学
@@ -143,13 +143,12 @@ What fans think will happen.|看看大家看好哪些球队。
 Champion picks|冠军人气榜
 Who fans root for|球迷的选择方式
 First-round picks|首轮预测
-Friends challenge|好友挑战
 One point per correct pick. A perfect bracket earns 63 points. Tied scores share a rank.|每猜中一场得1分，满分63分，同分并列。
 Your standing|我的排名
 Refresh standings|刷新排行榜
 Submitted brackets are saved online. Your nickname and score appear on the leaderboard. We count visits, starts and completions.|提交后的预测将在线保存，昵称和成绩会显示在排行榜。网站统计访问量、开始预测和完成预测的次数。
 2026 tournament field. Chinese player roster information from Sina Sports, 2026–27. School marks and player photos belong to their respective owners.|参赛球队取自2026年赛事，中国球员名单来自新浪体育2026–27赛季报道。校徽及球员照片归各权利人所有。
-Submit your pilot bracket|提交好友热身赛预测
+Submit your Bracket Battle entry|提交好友预测擂台赛参赛表
 Leaderboard nickname|排行榜昵称
 Your nickname will be public. You can update this entry on this browser until the deadline.|昵称将公开显示。截止前可在本浏览器修改并重新提交。
 Save my entry|确认提交
