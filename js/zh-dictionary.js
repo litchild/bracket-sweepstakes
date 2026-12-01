@@ -1,16 +1,22 @@
 // English interface strings and their Simplified Chinese translations.
 const ZH_COPY = Object.fromEntries(`
 March Madness 2027 · 50,000 RMB Bracket Challenge|2027 疯狂三月 · 50,000元篮球预测挑战
-Play the 500 RMB friends pilot. The 50,000 RMB challenge opens when March Madness begins in March 2027.|好友热身赛奖金为500元。2027年3月，疯狂三月开赛时，50,000元大奖挑战正式开启。
+One shot to win 50,000 RMB when March Madness starts in March 2027. Enter the separate 500 RMB friends challenge by December 2.|2027年3月，参加疯狂三月预测挑战，赢取50,000元大奖。另有500元好友挑战赛，12月2日报名截止。
 March Madness 2027|2027 疯狂三月
-Tournament prize|赛事大奖
-The challenge opens when March Madness tips off in March 2027.|2027年3月，疯狂三月开赛时，大奖挑战正式开启。
+Free entry opens when March Madness tips off in March 2027.|2027年3月，疯狂三月开赛时即可免费参加。
+December warm-up|12月热身赛
+500 RMB Friends Challenge|500元好友挑战赛
+Pick all 63 winners for free. The bracket closest to the organizer’s picks wins.|免费预测全部63场比赛，猜中主办方赛果最多的人赢得奖金。
+Entry deadline · December 2, 23:59 Beijing time|报名截止：北京时间12月2日23:59
+Enter the challenge|参加挑战
+Continue my bracket|继续我的预测
+View my submitted bracket|查看已提交的预测
 View pilot bracket|查看热身赛对阵表
 Language|语言
 Open|报名中
 March Madness 2026|2026 疯狂三月
 Bracket Sweepstakes|大学篮球预测挑战
-One shot to win|预测赢奖金
+One shot to win|预测赛果，赢取大奖
 RMB|元
 Free entry · December 2, 23:59 Beijing time|免费参加 · 北京时间12月2日23:59截止
 Make your picks|开始预测
