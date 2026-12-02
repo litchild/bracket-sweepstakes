@@ -28,7 +28,14 @@ async function refresh(){
     const metrics=byId('metrics');metrics.replaceChildren();
     for(const [label,n] of [['Unique browsers',data.stats.visit],['Visits (browser sessions)',data.stats.session],['Started a bracket',data.stats.start],['Filled all 63 picks',data.stats.complete],['Submitted entries',data.entries.length]])metrics.append(make('p',label+' · '+n));
     const entries=byId('entries');entries.replaceChildren();if(!data.entries.length)entries.append(make('p','No entries yet.'));
-    for(const entry of data.entries){const details=make('details','');details.append(make('summary',entry.name+' · '+new Date(entry.updatedAt).toLocaleString()));for(const g of GAMES)details.append(make('p',ROUND_NAME[g.round]+' · '+(BR[g.br]?.name||'Final Four')+' · '+(g.idx+1)+' · '+TEAMS[entry.picks[g.id]].name));entries.append(details);}
+    for(const entry of data.entries){
+      const details=make('details','');
+      const position=entry.rank?'#'+entry.rank+' · '+entry.correct+' pts · ':'';
+      details.append(make('summary',position+entry.name+' · '+new Date(entry.updatedAt).toLocaleString()));
+      details.append(make('p','Prize contact (WeChat ID): '+(entry.wechatId||'Not provided yet')));
+      for(const g of GAMES)details.append(make('p',ROUND_NAME[g.round]+' · '+(BR[g.br]?.name||'Final Four')+' · '+(g.idx+1)+' · '+TEAMS[entry.picks[g.id]].name));
+      entries.append(details);
+    }
     byId('private').hidden=false;byId('login').hidden=true;message('Connected. Entry deadline: December 2, 23:59 Beijing time.');draw();
   }catch(e){error(e);}
 }

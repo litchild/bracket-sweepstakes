@@ -24,9 +24,15 @@ test('private winners, server deadline, entry ownership, ranks, concurrency and 
  const picks=logic.decode('0'.repeat(63)),other=logic.decode('1'.repeat(63));
  assert.equal((await call('admin',alice)).status,403);
  assert.equal((await call('entry',alice,{name:'A',picks:{}})).status,400);
- assert.equal((await call('entry',alice,{name:'A',picks})).status,200);
+ for(const wechatId of [undefined,'  ','abc','a b c d',42,'x'.repeat(65)]){
+   const invalid=await call('entry',alice,{name:'A',picks,wechatId});
+   assert.equal(invalid.status,400);assert.equal(invalid.json.error,'wechat');
+ }
+ const first=await call('entry',alice,{name:'A',picks,wechatId:'  wxid_alice123  '});
+ assert.equal(first.status,200);assert.equal(first.json.entry.hasWechatId,true);
+ assert.ok(!JSON.stringify(first.json).includes('wxid_alice123'));
  assert.equal((await call('entry',alice,{name:'A2',picks})).status,200);
- assert.equal((await call('entry',bob,{name:'B',picks:other})).status,200);
+ assert.equal((await call('entry',bob,{name:'B',picks:other,wechatId:'bob-fans_22'})).status,200);
  assert.equal((await call('results',admin,{mode:'save',version:0,picks})).status,200);
  assert.equal((await call('results',admin,{mode:'save',version:0,picks:other})).status,409);
  assert.equal((await call('results',admin,{mode:'publish',version:1,picks})).status,409);
@@ -38,8 +44,22 @@ test('private winners, server deadline, entry ownership, ranks, concurrency and 
  assert.deepEqual(Object.keys(publicView).sort(),['board','closed','closesAt','crowd','mine','scored'].sort());
  assert.equal(publicView.mine,null);assert.equal(publicView.board[0].correct,63);assert.equal(publicView.board[0].name,'A2');assert.equal(publicView.board[0].rank,1);
  assert.deepEqual(Object.keys(publicView.board[0]).sort(),['id','name','correct','rank'].sort());
+ assert.ok(!JSON.stringify(publicView).includes('wxid_alice123'));
+ assert.ok(!JSON.stringify(pre).includes('bob-fans_22'));
  assert.equal((await call('results',admin,{mode:'save',version:2,picks:other},end)).status,409);
  for(let i=0;i<2;i++)await call('event',alice,{event:'visit',session:'abcdefghijklmnop'});
  const dash=(await call('admin',admin)).json;assert.equal(dash.stats.visit,1);assert.equal(dash.stats.session,1);assert.equal(dash.entries.length,2);
+ assert.equal(dash.entries[0].wechatId,'wxid_alice123');assert.equal(dash.entries[0].rank,1);
+ // A pre-rollout entry can add its contact after close without reopening picks.
+ const key='entries/'+createHash('sha256').update(alice).digest('hex');
+ const legacy={...db.get(key)};delete legacy.wechatId;db.setJSON(key,legacy);
+ assert.equal((await call('board',alice)).json.mine.hasWechatId,false);
+ assert.equal((await call('contact','',{wechatId:'legacy-123'},end)).status,401);
+ assert.equal((await call('contact','c'.repeat(64),{wechatId:'legacy-123'},end)).status,404);
+ assert.equal((await call('contact',alice,{wechatId:''},end)).status,400);
+ const fixed=await call('contact',alice,{wechatId:'legacy-123',name:'different',picks:other},end);
+ assert.equal(fixed.status,200);assert.equal(fixed.json.entry.hasWechatId,true);
+ assert.deepEqual(db.get(key),{...legacy,wechatId:'legacy-123'});
+ assert.equal((await call('admin',admin)).json.entries.length,2);
  assert.deepEqual(standings([{id:'a',picks},{id:'b',picks}],picks).map(r=>r.rank),[1,1]);
 });

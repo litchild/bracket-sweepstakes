@@ -7,7 +7,10 @@ holds each school's Chinese name, shown under the English name in its team profi
 `ZH_COPY`. The 中 badge carries `translate="no"` so browser page translation leaves it alone.
 Entries close at 2026-12-03 00:00 Asia/Shanghai. Drafts stay in the browser. Submitted entries go to
 a site-wide Netlify Blobs store via the same-origin pilot function. A random browser credential owns an
-entry. The leaderboard awards one point per correct game and uses competition ranking for ties.
+entry. Every new 500 RMB entry needs a private WeChat ID. The protected organizer view pairs it with
+the entrant and released rank. Public boards and analytics omit contact IDs. On the original browser,
+existing entrants can add or correct their contact even after picks lock without changing their picks or submission time.
+The leaderboard awards one point per correct game and uses competition ranking for ties.
 The organizer supplies a private reference bracket. Saved winners stay private. After the deadline
 the organizer may release scores for decided games. Published scores never expose the answer key.
 The organizer dashboard requires a high-entropy key. Only its SHA-256 digest belongs in Git.
