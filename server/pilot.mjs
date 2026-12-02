@@ -9,6 +9,17 @@ const fail = (status, code) => { throw Object.assign(new Error(code), { status }
 const read = (db, key) => db.get(key, { type: 'json' });
 const emptyResults = () => ({draft:{}, released:{}, version:0});
 
+function prizeContact(value) {
+  const id=typeof value==='string' ? value.trim() : '';
+  if(!/^[A-Za-z0-9][A-Za-z0-9_-]{5,63}$/.test(id)) fail(400,'wechat');
+  return id;
+}
+
+function ownerView(row) {
+  if(!row) return null;
+  return {id:row.id,name:row.name,picks:row.picks,root:row.root,updatedAt:row.updatedAt,hasWechatId:Boolean(row.wechatId)};
+}
+
 export function validPicks(picks, full) {
   if (!picks || typeof picks !== 'object' || Array.isArray(picks)) return false;
   const n = Object.keys(picks).length;
@@ -52,7 +63,9 @@ export async function handle(req, db, now=Date.now(), organizerDigest=adminDiges
       if (admin) {
         const stats={};
         for(const type of ['visit','session','start','complete']) stats[type]=(await db.list({prefix:'metrics/'+type+'/'})).blobs.length;
-        return send({stats, entries:rows, baseline:state, closesAt, closed});
+        const byId=new Map(rows.map(row=>[row.id,row]));
+        const ranked=standings(rows,state.released).map(({id,rank,correct})=>({...byId.get(id),rank,correct}));
+        return send({stats, entries:ranked, baseline:state, closesAt, closed});
       }
       const mine=rows.find(e=>e.id===visitor);
       const crowd={champions:{},roots:{},games:{}};
@@ -65,7 +78,7 @@ export async function handle(req, db, now=Date.now(), organizerDigest=adminDiges
           counts[t]=(counts[t]||0)+1;
         }
       }
-      return send({closed,closesAt,scored:Object.keys(state.released).length,board:standings(rows,state.released),mine:mine||null,crowd});
+      return send({closed,closesAt,scored:Object.keys(state.released).length,board:standings(rows,state.released),mine:ownerView(mine),crowd});
     }
     if(req.method!=='POST') fail(405,'method');
     if(!req.headers.get('content-type')?.includes('application/json')) fail(415,'format');
@@ -95,14 +108,24 @@ export async function handle(req, db, now=Date.now(), organizerDigest=adminDiges
       await db.set('metrics/'+body.event+'/'+visitor,'1',{onlyIfNew:true});
       return send({ok:true});
     }
-    if(action!=='entry') fail(404,'missing');
-    if(closed) fail(409,'closed');
-    if(!validPicks(body.picks,true)) fail(400,'picks');
-    const name=typeof body.name==='string'?body.name.trim():'';
-    if(!name || [...name].length>32 || /[\u0000-\u001f\u007f]/u.test(name)) fail(400,'name');
-    const row={id:visitor,name,picks:body.picks,root:['star','cn'].includes(body.root)?body.root:'manual',updatedAt:new Date(now).toISOString()};
-    await db.setJSON('entries/'+visitor,row);
-    return send({entry:row});
+    if(action!=='entry' && action!=='contact') fail(404,'missing');
+    if(action==='entry' && closed) fail(409,'closed');
+    const entryKey='entries/'+visitor;
+    const previous=await db.getWithMetadata(entryKey,{type:'json'});
+    let row;
+    if(action==='contact') {
+      if(!previous) fail(404,'missing');
+      row={...previous.data,wechatId:prizeContact(body.wechatId)};
+    } else {
+      if(!validPicks(body.picks,true)) fail(400,'picks');
+      const name=typeof body.name==='string'?body.name.trim():'';
+      if(!name || [...name].length>32 || /[\u0000-\u001f\u007f]/u.test(name)) fail(400,'name');
+      const wechatId=prizeContact(Object.hasOwn(body,'wechatId')?body.wechatId:previous?.data.wechatId);
+      row={id:visitor,name,wechatId,picks:body.picks,root:['star','cn'].includes(body.root)?body.root:'manual',updatedAt:new Date(now).toISOString()};
+    }
+    const saved=await db.setJSON(entryKey,row,previous?{onlyIfMatch:previous.etag}:{onlyIfNew:true});
+    if(!saved.modified) fail(409,'stale');
+    return send({entry:ownerView(row)});
   } catch(e) {
     if(!e.status) console.error('Pilot storage request failed',e.name);
     return send({error:e.status?e.message:'storage'},e.status||503);

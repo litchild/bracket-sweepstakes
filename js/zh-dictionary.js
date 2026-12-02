@@ -150,6 +150,16 @@ Submitted brackets are saved online. Your nickname and score appear on the leade
 2026 tournament field. Chinese player roster information from Sina Sports, 2026–27. School marks and player photos belong to their respective owners.|参赛球队取自2026年赛事，中国球员名单来自新浪体育2026–27赛季报道。校徽及球员照片归各权利人所有。
 Submit your Bracket Battle entry|提交好友预测擂台赛参赛表
 Leaderboard nickname|排行榜昵称
+WeChat ID (required)|微信号（必填）
+Find your WeChat ID under Me in WeChat. Only the organizer can see it to contact you about the 500 RMB prize.|打开微信，在「我」的个人资料中查看微信号。微信号仅主办方可见，用于联系500元奖金得主。
+Add my WeChat ID|补填微信号
+Update my WeChat ID|修改微信号
+Prize contact|领奖联系方式
+Save WeChat ID|保存微信号
+WeChat ID saved.|微信号已保存。
+Your WeChat ID is on file for the prize.|领奖联系用的微信号已保存。
+Enter your WeChat ID using 6 to 64 letters, numbers, hyphens or underscores.|请输入6至64位微信号，可使用字母、数字、连字符或下划线。
+Your entry changed in another tab. Close this window, refresh and try again.|参赛记录已在其他页面更新。请关闭此窗口，刷新后重试。
 Your nickname will be public. You can update this entry on this browser until the deadline.|昵称将公开显示。截止前可在本浏览器修改并重新提交。
 Save my entry|确认提交
 Cancel|取消

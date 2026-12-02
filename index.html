@@ -126,6 +126,7 @@
         </div>
         <div class="pilot-actions">
           <a class="btn red" id="pilotCta" href="#pilot-picks">Enter the challenge</a>
+          <button class="btn" type="button" data-prize-contact hidden>Add my WeChat ID</button>
           <div class="pilot-count" aria-live="polite"><strong id="liveN">–</strong> <span id="liveL">Connecting…</span></div>
         </div>
       </section>
@@ -201,14 +202,32 @@
     <!-- ===== Standings ===== -->
     <section class="view" id="v-standings" hidden>
       <div class="card section-intro"><p class="kicker">Bracket Battle</p><h2 class="sec-h">Leaderboard</h2><p class="sub">One point per correct pick. A perfect bracket earns 63 points. Tied scores share a rank.</p></div>
-      <div class="card"><p class="kicker" id="boardProgress"></p><h3 id="myStanding">Your standing</h3><p id="boardStatus" role="status"></p><ol id="leaderRows" class="leader-rows"></ol><button class="btn" id="boardRefresh" type="button">Refresh standings</button></div>
+      <div class="card"><p class="kicker" id="boardProgress"></p><h3 id="myStanding">Your standing</h3><p id="boardStatus" role="status"></p><button class="btn" type="button" data-prize-contact hidden>Add my WeChat ID</button><ol id="leaderRows" class="leader-rows"></ol><button class="btn" id="boardRefresh" type="button">Refresh standings</button></div>
     </section>
   </div>
 </main>
 
 <footer><div class="wrap"><p>Submitted brackets are saved online. Your nickname and score appear on the leaderboard. We count visits, starts and completions.</p>2026 tournament field. Chinese player roster information from Sina Sports, 2026–27. School marks and player photos belong to their respective owners.</div></footer>
 
-<dialog id="entryDialog" class="team-dialog pilot-dialog"><form id="entryForm"><h2>Submit your Bracket Battle entry</h2><label for="pilotName">Leaderboard nickname</label><input id="pilotName" required maxlength="32" autocomplete="nickname"><p class="sub">Your nickname will be public. You can update this entry on this browser until the deadline.</p><p id="entryError" role="alert"></p><button class="btn red" type="submit">Save my entry</button> <button class="btn" type="button" id="entryCancel">Cancel</button></form></dialog>
+<dialog id="entryDialog" class="team-dialog pilot-dialog" aria-labelledby="pilotDialogTitle">
+  <form id="entryForm">
+    <h2 id="pilotDialogTitle">Submit your Bracket Battle entry</h2>
+    <div id="pilotNicknameFields">
+      <label for="pilotName">Leaderboard nickname</label>
+      <input id="pilotName" required maxlength="32" autocomplete="nickname">
+      <p class="sub">Your nickname will be public. You can update this entry on this browser until the deadline.</p>
+    </div>
+    <div id="pilotContactFields">
+      <label for="pilotWechat">WeChat ID (required)</label>
+      <input id="pilotWechat" required maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="pilotContactHelp">
+      <p class="sub" id="pilotContactHelp">Find your WeChat ID under Me in WeChat. Only the organizer can see it to contact you about the 500 RMB prize.</p>
+    </div>
+    <p class="sub" id="pilotContactSaved" hidden>Your WeChat ID is on file for the prize.</p>
+    <p id="entryError" role="alert"></p>
+    <button class="btn red" type="submit" id="pilotSave">Save my entry</button>
+    <button class="btn" type="button" id="entryCancel">Cancel</button>
+  </form>
+</dialog>
 <dialog id="teamDialog" class="team-dialog" aria-labelledby="teamDialogTitle"><div class="profile-topbar"><button type="button" class="dialog-close" id="teamDialogClose" aria-label="Close profile">×</button></div><div id="teamDialogBody"></div></dialog>
 <div id="teamPeek" class="team-peek" role="tooltip" hidden></div>
 
@@ -227,7 +246,7 @@
   <button type="button" data-go="standings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11h5v10M10 21V4h5v17M15 21V8h5v13"/></svg><span>Leaderboard</span></button>
 </nav>
 
-<script src="js/zh-dictionary.js?v=bracketbattle"></script>
+<script src="js/zh-dictionary.js?v=prizecontact"></script>
 <script src="js/logic.js"></script>
 <script src="js/profiles.js"></script>
 <script src="js/players.js"></script>
@@ -238,7 +257,7 @@
 <script src="js/guide.js"></script>
 <script src="js/discovery.js?v=tournament-banner"></script>
 <script src="js/remote.js"></script>
-<script src="js/pilot-client.js"></script>
+<script src="js/pilot-client.js?v=prizecontact"></script>
 <script src="js/app.js?v=friendsection"></script>
 <script src="js/locale.js?v=friendsection"></script>
 </body>
