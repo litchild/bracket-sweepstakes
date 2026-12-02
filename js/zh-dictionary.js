@@ -75,7 +75,7 @@ Meet the teams first →|先看看球队 →
 Rules|比赛规则
 Your bracket begins with 64 teams after the opening games. Teams advance through the Round of 64, Round of 32, Sweet 16, Elite 8, Final Four, and championship.|预测从64强开始，依次经过32强、16强、8强、半决赛和决赛。
 Pick a winner for every game. Changing a winner clears later picks that depend on that team.|每场选一队。更改前一轮的胜者后，相关的后续场次需要重新选择。
-One entry per person. Pick all 63 winners by December 2, 2026 at 23:59 Beijing time. Each match with the organizer’s result bracket earns one point. The highest score wins the 500 yuan Bracket Battle prize. Tied scores share a rank.|每人限交一份。请在北京时间2026年12月2日23:59前选完63场。每猜中主办方设定的一场赛果得1分，最高分赢得500元奖金，同分并列。
+One entry per person. Each match with the organizer’s result bracket earns one point. The highest score wins the 500 yuan Bracket Battle prize. Tied scores share a rank.|每人限交一份。每猜中主办方设定的一场赛果得1分，最高分赢得500元奖金，同分并列。
 Find your connection|从熟悉的球星开始
 Discover your team|发现你的球队
 NBA stars|NBA球星
@@ -146,6 +146,10 @@ First-round picks|首轮预测
 One point per correct pick. A perfect bracket earns 63 points. Tied scores share a rank.|每猜中一场得1分，满分63分，同分并列。
 Your standing|我的排名
 Refresh standings|刷新排行榜
+View leaderboard|查看排行榜
+Checking…|正在查询…
+Entries are closed. Rankings are pending results.|报名已截止，公布赛果后即可查看排名。
+No entries were submitted.|没有已提交的预测。
 Submitted brackets are saved online. Your nickname and score appear on the leaderboard. We count visits, starts and completions.|提交后的预测将在线保存，昵称和成绩会显示在排行榜。网站统计访问量、开始预测和完成预测的次数。
 2026 tournament field. Chinese player roster information from Sina Sports, 2026–27. School marks and player photos belong to their respective owners.|参赛球队取自2026年赛事，中国球员名单来自新浪体育2026–27赛季报道。校徽及球员照片归各权利人所有。
 Submit your Bracket Battle entry|提交好友预测擂台赛参赛表

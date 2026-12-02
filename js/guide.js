@@ -7,6 +7,10 @@ function teamLogo(id) {
   return img;
 }
 function navigateTo(tab, focus = true) {
+  const url=new URL(location.href);
+  if(tab==='standings')url.hash='leaderboard';
+  else if(url.hash==='#leaderboard')url.hash='';
+  if(url.href!==location.href)history.replaceState(null,'',url);
   S.tab = tab; track('tab', tab);
   if (tab === 'bracket') store('bs-onboarding', { started: true });
   updateJourney(); renderAllLocal(); hideTeamPeek();
@@ -110,7 +114,7 @@ function attachTeamPeek(row, id) {
   row.addEventListener('focusout', hideTeamPeek);
 }
 function initGuide() {
-  S.tab = 'bracket';
+  S.tab = location.hash==='#leaderboard'?'standings':'bracket';
   // Pass-around controls follow the main bracket rather than preceding a fan's first game.
 
   document.querySelectorAll('[data-go],[data-step]').forEach(b=>b.addEventListener('click',()=>navigateTo(b.dataset.go || b.dataset.step)));
