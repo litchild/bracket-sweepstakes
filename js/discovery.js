@@ -41,8 +41,8 @@ function showAlumniProfile(id){
 }
 function showProspectProfile(name){
   const p=DRAFT_WATCH.find(p=>p.name===name);if(!p)return;
-  const body=prepareProfile(),hero=el('div','profile-head'),words=el('div'),title=el('h2','',p.name);title.id='teamDialogTitle';
-  words.append(el('p','kicker','2027 draft watch'),title,el('p','sub',`${p.position} · ${p.team?TEAMS[p.team].name:p.club} · ${p.level}`));if(p.team)hero.append(teamLogo(p.team));hero.append(words);body.append(hero);
+  const body=prepareProfile(),hero=el('div','profile-head prospect-head'),words=el('div'),title=el('h2','',p.name);title.id='teamDialogTitle';
+  words.append(el('p','kicker','2027 draft watch'),title,el('p','sub',`${p.position} · ${p.team?TEAMS[p.team].name:p.club} · ${p.level}`));hero.append(draftFace(p),words);body.append(hero);
   const board=el('div','prospect-board');board.append(el('strong','',`#${p.rank}`),el('span','','Prospect board'),el('small','',p.asOf));body.append(board,el('p','sub','A prospect board ranks the players an analyst expects NBA teams to want most. It is a projection that changes during the season, not the draft order.'));
   if(p.team)profileSchoolBridge(body,p.team);else body.append(el('p','sub',`${p.name} plays for ${p.club}, a professional club, so he is not in the college tournament.`));
   body.append(el('p','sub roster-note','Jeremy Woo · November 5, 2026. The bracket uses the 2026 tournament field as a stand-in for 2027.'));finishProfile();
@@ -90,6 +90,8 @@ function teamRun(id){
 }
 function runLabel(id){const r=teamRun(id);if(!r.last)return '';if(r.won&&r.last===6)return 'Won the 2026 title';return r.last===6?'Lost the 2026 final':`Out in the ${ROUND_NAME[r.last]}`;}
 function draftLogo(p){const box=el('span','draft-logo');if(p.team)box.append(teamLogo(p.team));else box.append(el('span','draft-pro','PRO'));return box;}
+// Headshot with the school logo (or PRO) as a small badge. Players without a local photo keep their initials.
+function draftFace(p){const wrap=el('span','draft-face');let face;if(p.photo)face=alumniPortrait(p);else{face=el('span','alumni-face');const i=el('span','',p.name.split(' ').map(s=>s[0]).slice(0,2).join(''));i.setAttribute('aria-hidden','true');face.append(i);}wrap.append(face,draftLogo(p));return wrap;}
 function runBadge(id){const r=teamRun(id),label=runLabel(id),tone=r.won&&r.last===6?'gold':r.last>=5?'deep':r.last>=3?'mid':'early';return el('span',`run-badge ${tone}`,label);}
 function renderDraftWatch(){
   document.querySelectorAll('[data-draft-view]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.draftView===draftView)));
@@ -98,7 +100,7 @@ function renderDraftWatch(){
   $('draftSource').textContent=lottery?'Source: Jeremy Woo’s prospect board, November 5, 2026. Board ranks are projections, not a mock draft or the draft order. The bracket uses the 2026 field.':'Source: Basketball Reference 2026 draft. Tournament runs from the official 2026 bracket.';
   const card=(p,top)=>{
     const li=el('li',`draft-card${top?' is-top':''}`),num=lottery?p.rank:p.pick;
-    li.append(el('span','draft-rank',String(num)),draftLogo(p));
+    li.append(el('span','draft-rank',String(num)),draftFace(p));
     const info=el('div','draft-info');info.append(el('b','',p.name),el('span','draft-school',p.team?TEAMS[p.team].name:`${p.club} · pro club`));
     const chips=el('span','draft-chips');
     if(lottery){chips.append(el('i','',p.position),el('i','',p.level));if(p.team)chips.append(el('i','seed-chip',`${TEAMS[p.team].seed} seed · ${BR[TEAMS[p.team].br].name}`));}

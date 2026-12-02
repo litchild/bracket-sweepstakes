@@ -85,6 +85,10 @@ const STAR_PICKS = ['893','201142','202681','1628369','203076','1628983','203954
 // 2027 lottery watch: ESPN's top 14 (Jeremy Woo big board, November 5, 2026). Board ranks, not a mock draft.
 // team is the school's id in the 2026 tournament field, or null for players outside college basketball.
 const DRAFT_SOURCE='https://abc11.com/post/2027-nba-draft-big-board-rankings-top-100-prospects/20017483/';
+// Local headshots in images/draft/ (ESPN roster photos, December 2, 2026; see docs/discovery-sources.md).
+// Players without one, such as pro-club prospects, keep the initials placeholder.
+const DRAFT_HEADSHOTS = new Set(['aday-mara','aj-dybantsa','alex-karaban','allen-graves','austin-goosby','bennett-stirtz','brayden-burries','braylon-mullins','bruce-branch-iii','caleb-holt','caleb-wilson','cameron-boozer','chris-cenac-jr','christian-anderson-jr','dailyn-swain','darius-acuff-jr','darryn-peterson','ivan-kharchenkov','jayden-quaintance','jordan-smith-jr','joshua-jefferson','keaton-wagler','kingston-flemings','koa-peat','labaron-philon-jr','malachi-moreno','mikel-brown-jr','morez-johnson-jr','motiejus-krivas','nate-ament','obinna-ekezie-jr','patrick-ngongba-ii','quentin-coleman','tarris-reed-jr','thomas-haugh','tyran-stokes','yaxel-lendeborg','zuby-ejiofor']);
+function draftPhoto(name) { const slug = name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return DRAFT_HEADSHOTS.has(slug) ? `images/draft/${slug}.png` : ''; }
 const DRAFT_WATCH = [
   [1,'Tyran Stokes','SF/PG','Kansas','Freshman','E4'],[2,'Stefan Joksimovic','PG','Baskonia','Pro club in Spain',null],
   [3,'Bruce Branch III','SG/SF','BYU','Freshman','W6'],[4,'Jordan Smith Jr.','SG/PG','Arkansas','Freshman','W4'],
@@ -93,7 +97,7 @@ const DRAFT_WATCH = [
   [9,'Thomas Haugh','SF/PF','Florida','Senior','S1'],[10,'Patrick Ngongba II','C','Duke','Junior','E1'],
   [11,'Ivan Kharchenkov','SF','Arizona','Sophomore','W1'],[12,'Obinna Ekezie Jr.','C','Louisville','Freshman','E6'],
   [13,'Austin Goosby','SG/PG','Texas','Freshman','W11'],[14,'Malachi Moreno','C','Kentucky','Sophomore','M7']
-].map(([rank,name,position,club,level,team])=>({rank,name,position,club,level,team,year:2027,asOf:'November 5, 2026',source:DRAFT_SOURCE}));
+].map(([rank,name,position,club,level,team])=>({rank,name,position,club,level,team,year:2027,asOf:'November 5, 2026',source:DRAFT_SOURCE,photo:draftPhoto(name)}));
 // 2026 first round: picks whose college was in the 2026 field (Basketball Reference). Team runs come from js/history-data.js.
 const DRAFT_2026_SOURCE='https://www.basketball-reference.com/draft/NBA_2026.html';
 const FIRST_ROUND_2026 = [
@@ -102,7 +106,7 @@ const FIRST_ROUND_2026 = [
   [11,'Yaxel Lendeborg','M1'],[12,'Aday Mara','M1'],[13,'Nate Ament','M6'],[15,'Dailyn Swain','W11'],[16,'Bennett Stirtz','S9'],
   [18,'Christian Anderson Jr.','M5'],[19,'Allen Graves','M10'],[20,'Jayden Quaintance','M7'],[22,'Labaron Philon Jr.','M4'],[23,'Zuby Ejiofor','E5'],
   [26,'Tarris Reed Jr.','E2'],[27,'Chris Cenac Jr.','S2'],[28,'Joshua Jefferson','M2'],[29,'Alex Karaban','E2'],[30,'Koa Peat','W1']
-].map(([pick,name,team])=>({pick,name,team,year:2026,source:DRAFT_2026_SOURCE}));
+].map(([pick,name,team])=>({pick,name,team,year:2026,source:DRAFT_2026_SOURCE,photo:draftPhoto(name)}));
 function nbaTeamLabel(player) { return player.nbaStatus==='retired'?'Retired':player.nbaTeam||'No NBA team listed'; }
 function schoolConnections(team) { return {alumni:NBA_ALUMNI.filter(p=>p.team===team),prospects:DRAFT_WATCH.filter(p=>p.team===team)}; }
 function alumniHint(team, n = 2) { return NBA_ALUMNI.filter(p => p.team === team).slice(0, n).map(p => p.name); }
