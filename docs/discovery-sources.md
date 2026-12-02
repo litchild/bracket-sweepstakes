@@ -233,3 +233,13 @@ The nine alumni added on November 25, 2026 were checked the same day from each N
 (roster status and team). Active players show their listed team. Inactive profiles still name a last team, which is
 never shown as current: Jordan, Magic Johnson and Olajuwon are labeled Retired with their profile as the source, and
 Jimmer Fredette and Patty Mills show No NBA team listed because no retirement report was checked for them.
+
+## Draft watch headshots
+
+Checked December 2, 2026. Each headshot is the player's photo on ESPN's public team roster for his current team
+(`site.api.espn.com/apis/site/v2/sports/basketball/{nba|mens-college-basketball}/teams/{id}/roster`, image host
+`a.espncdn.com`). Players were matched by name: the 13 college prospects on their school's roster, and all 25 2026
+first-round picks on an NBA roster. The files are resized to 260 x 190 transparent PNGs and served from
+`images/draft/`. The page never loads ESPN at runtime. Stefan Joksimovic plays for Baskonia, a club outside ESPN's
+US rosters, so his card keeps the initials placeholder. NBA.com's player index refuses automated requests, which is
+why these come from ESPN rather than `cdn.nba.com`. Photos belong to their owners.

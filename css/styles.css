@@ -1375,3 +1375,17 @@ html:lang(zh) .j-num { line-height:.9; }
   .pilot-section { grid-template-columns:minmax(0,1fr); }
   .pilot-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; }
 }
+
+/* Draft watch headshots: portrait with the school logo (or PRO) as a corner badge. */
+.draft-face { position:relative; display:inline-grid; flex:none; }
+.draft-face .alumni-face { width:64px; height:64px; border-width:2px; }
+.draft-face .alumni-face > span { font-size:18px; }
+.draft-face .draft-logo { position:absolute; right:-6px; bottom:-4px; width:28px; height:28px; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,.18); }
+.draft-face .draft-logo .team-logo { width:21px; height:21px; }
+.draft-face .draft-pro { font-size:8px; font-weight:800; letter-spacing:.04em; }
+.draft-card.is-top .draft-face { grid-column:2; grid-row:1; }
+.draft-card.is-top .draft-face .alumni-face { width:104px; height:104px; border-width:3px; }
+.draft-card.is-top .draft-face .draft-logo { width:40px; height:40px; right:-4px; bottom:-2px; }
+.draft-card.is-top .draft-face .draft-logo .team-logo { width:30px; height:30px; }
+.prospect-head .draft-face .alumni-face { width:96px; height:96px; border-width:3px; }
+@media (max-width: 600px) { .draft-face .alumni-face { width:56px; height:56px; } .draft-card.is-top .draft-face .alumni-face { width:88px; height:88px; } }

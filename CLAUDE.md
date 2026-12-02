@@ -85,6 +85,7 @@ knows nothing about March Madness or brackets). Put new source material from the
 - `js/players.js`: four featured Chinese-player profiles, with official roster sources and dated competition stats.
 - `images/teams/`: self-hosted school logos for every team in the prototype field.
 - `images/players/`: locally served official player portraits, resized for mobile loading.
+- `images/draft/`: local Draft watch headshots (ESPN roster photos, December 2, 2026; see `docs/discovery-sources.md`).
 - `images/moments/`: local official video previews and a Michigan championship photo. Court and trophy
   SVGs are original drawings.
 - `images/history/`: local school marks for historical teams outside the current field.
@@ -256,7 +257,9 @@ knows nothing about March Madness or brackets). Put new source material from the
   players. Portrait initials are a load fallback only and are hidden once the transparent headshot loads.
   Game cards in the round view show the school's two best-known alumni under its name ("NBA: Kyrie Irving, Jayson
   Tatum"). Hide these hints and face-off links in the full four-column view.
-  Draft watch: a dark header card, "See them in March. Hear their names in June." Two views. 2027 lottery watch shows
+  Draft watch: a dark header card, "See them in March. Hear their names in June." Every card and prospect profile shows
+  the player's local headshot with his school logo as a corner badge (PRO for pro clubs; initials when no photo
+  exists). Two views. 2027 lottery watch shows
   the top three as large dark cards (big rank, school logo, chips) and ranks 4 to 14 as a card grid. It lists ESPN's top 14
   (Jeremy Woo big board, November 5, 2026) with position, class and current team: college players link to their
   school (logo, seed in this bracket, profile); Stefan Joksimovic is marked as a pro club player. Always call these
