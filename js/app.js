@@ -44,7 +44,8 @@ function fanTag(root, cnTeam) {
 // ---------- header ----------
 function renderLive() {
   const N = pilot.board.length;
-  $("liveWord").textContent = locked() ? "Closed" : "Open";
+  $("liveWord").textContent = locked() ? "Closed" : pilot.loaded ? "Open" : "Checking…";
+  document.querySelector('.pilot-deadline').hidden=locked();
   if (S.dbState === "connecting") { $("liveN").textContent = "–"; $("liveL").textContent = "Connecting…"; }
   else if (S.dbState === "off") { $("liveN").textContent = "–"; $("liveL").textContent = "Shared entries unavailable here"; }
   else { $("liveN").textContent = fmt(N); $("liveL").textContent = `bracket${N === 1 ? "" : "s"} entered`; }
@@ -258,12 +259,17 @@ function renderBar() {
   $("pM").style.width = `${(n / 63) * 100}%`;
   const btn = $("btnEnter");
   const same = pilot.mine && encode(pilot.mine.picks) === encode(S.picks) && n === 63;
-  $("pilotCta").textContent = same ? "View my submitted bracket" : locked() ? "View pilot bracket" : n ? "Continue my bracket" : "Enter the challenge";
+  $("pilotCta").textContent = locked() ? "View leaderboard" : same ? "View my submitted bracket" : n ? "Continue my bracket" : "Enter the challenge";
+  $("pilotCta").href=locked()?'#leaderboard':'#pilot-picks';
   $("pS").textContent = locked() ? "Entries closed" : same ? "Your entry is saved online." : "Complete all 63 picks to enter.";
   btn.textContent = locked() ? "Closed" : same ? "Entered" : pilot.mine ? "Update entry" : "Enter free";
   btn.disabled = locked() || S.busy || n < 63 || same;
 }
 $("btnEnter").addEventListener("click", openEntryDialog);
+$("pilotCta").addEventListener("click", e=>{
+  if(!locked() || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
+  e.preventDefault();navigateTo("standings");
+});
 
 // ---------- crowd ----------
 function hbar(labelNodes, frac, cssColor) {

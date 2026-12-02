@@ -36,7 +36,7 @@ async function refresh(){
       for(const g of GAMES)details.append(make('p',ROUND_NAME[g.round]+' · '+(BR[g.br]?.name||'Final Four')+' · '+(g.idx+1)+' · '+TEAMS[entry.picks[g.id]].name));
       entries.append(details);
     }
-    byId('private').hidden=false;byId('login').hidden=true;message('Connected. Entry deadline: December 2, 23:59 Beijing time.');draw();
+    byId('private').hidden=false;byId('login').hidden=true;message(closed?'Connected. Entries are closed.':'Connected. Entries are open.');draw();
   }catch(e){error(e);}
 }
 async function save(mode){

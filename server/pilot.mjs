@@ -53,10 +53,12 @@ export async function handle(req, db, now=Date.now(), organizerDigest=adminDiges
     const url=new URL(req.url), action=url.searchParams.get('action') || 'board';
     const token=(req.headers.get('authorization') || '').replace(/^Bearer /,'');
     const visitor=/^[0-9a-f]{64}$/.test(token)?digest(token):null;
-    const closed=now>=Date.parse(closesAt);
     if (req.method==='POST' && (req.headers.get('origin') && req.headers.get('origin')!==url.origin)) fail(403,'origin');
-    const admin=['admin','results'].includes(action);
+    const admin=['admin','results','close'].includes(action);
     if (admin && !timingSafeEqual(Buffer.from(digest(token)),Buffer.from(organizerDigest))) fail(403,'access');
+    const closure=['board','admin','entry','results','close'].includes(action)?await read(db,'entry-closure'):null;
+    const cutoff=closure?.closedAt || closesAt;
+    const closed=now>=Date.parse(cutoff);
     if (req.method==='GET' && (action==='board'||action==='admin')) {
       const [rows, baseline]=await Promise.all([entries(db),read(db,'baseline')]);
       const state=baseline || emptyResults();
@@ -65,7 +67,7 @@ export async function handle(req, db, now=Date.now(), organizerDigest=adminDiges
         for(const type of ['visit','session','start','complete']) stats[type]=(await db.list({prefix:'metrics/'+type+'/'})).blobs.length;
         const byId=new Map(rows.map(row=>[row.id,row]));
         const ranked=standings(rows,state.released).map(({id,rank,correct})=>({...byId.get(id),rank,correct}));
-        return send({stats, entries:ranked, baseline:state, closesAt, closed});
+        return send({stats, entries:ranked, baseline:state, closesAt:cutoff, closed});
       }
       const mine=rows.find(e=>e.id===visitor);
       const crowd={champions:{},roots:{},games:{}};
@@ -78,7 +80,7 @@ export async function handle(req, db, now=Date.now(), organizerDigest=adminDiges
           counts[t]=(counts[t]||0)+1;
         }
       }
-      return send({closed,closesAt,scored:Object.keys(state.released).length,board:standings(rows,state.released),mine:ownerView(mine),crowd});
+      return send({closed,closesAt:cutoff,scored:Object.keys(state.released).length,board:standings(rows,state.released),mine:ownerView(mine),crowd});
     }
     if(req.method!=='POST') fail(405,'method');
     if(!req.headers.get('content-type')?.includes('application/json')) fail(415,'format');
@@ -86,6 +88,12 @@ export async function handle(req, db, now=Date.now(), organizerDigest=adminDiges
     if(raw.length>8192) fail(413,'size');
     let body; try { body=JSON.parse(raw); } catch { fail(400,'format'); }
     if(!body || typeof body!=='object') fail(400,'format');
+    if(action==='close'){
+      if(closed)return send({closed:true,closesAt:cutoff});
+      const closedAt=new Date(now).toISOString();
+      const saved=await db.setJSON('entry-closure',{closedAt},{onlyIfNew:true});
+      return send({closed:true,closesAt:saved.modified?closedAt:(await read(db,'entry-closure')).closedAt});
+    }
     if(action==='results'){
       if(!validPicks(body.picks,false) || !['save','publish'].includes(body.mode)) fail(400,'picks');
       if(body.mode==='publish' && !closed) fail(409,'early');

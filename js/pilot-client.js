@@ -22,6 +22,7 @@ async function pilotRequest(action,body) {
 }
 async function refreshPilot() {
   const serial=++pilot.serial;
+  const wasClosed=pilot.closed;
   try {
     const data=await pilotRequest('board');
     if(serial!==pilot.serial)return;
@@ -36,7 +37,8 @@ async function refreshPilot() {
     if(serial!==pilot.serial)return;
     pilot.error=true; S.dbState='off';
   }
-  renderLive(); renderBar();
+  if(pilot.closed!==wasClosed)renderAll();
+  else {renderLive(); renderBar();}
   renderContactButtons();
   if(S.tab==='standings')renderPilotBoard();
   if(S.tab==='crowd')renderCrowd();
@@ -62,8 +64,8 @@ function renderPilotBoard() {
   const own=pilot.board.find(e=>e.id===pilot.mine?.id);
   $('myStanding').textContent=own && own.rank ? 'Your rank: #'+own.rank+' · '+own.correct+' / '+pilot.scored : 'Your standing';
   $('boardStatus').textContent=pilot.error?'Could not refresh standings. Try again.':
-    !pilot.loaded?'Loading standings…':!pilot.board.length?'Be the first to submit a bracket.':
-    !pilot.scored?'Entries received. Scores appear when the organizer releases results.':own?'Your submitted picks are scored below.':'Ranked by correct picks.';
+    !pilot.loaded?'Loading standings…':!pilot.board.length?(locked()?'No entries were submitted.':'Be the first to submit a bracket.'):
+    !pilot.scored?(locked()?'Entries are closed. Rankings are pending results.':'Entries received. Scores appear when the organizer releases results.'):own?'Your submitted picks are scored below.':'Ranked by correct picks.';
   const list=$('leaderRows');list.replaceChildren();
   for(const row of pilot.board) {
     const li=el('li'), name=el('b','',row.name);
@@ -118,9 +120,9 @@ function initPilot(){
       if(error.message==='wechat')$('pilotWechat').focus();
     } finally {S.busy=false;submit.disabled=false;renderBar();}
   });
-  refreshPilot();trackVisit();track('tab','bracket');pilotEvent('visit');recordProgress(countPicks(S.picks));
+  refreshPilot();trackVisit();track('tab',S.tab);pilotEvent('visit');recordProgress(countPicks(S.picks));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPilot();});
-  setInterval(()=>{if(!document.hidden && S.tab==='standings')refreshPilot();},45000);
+  setInterval(()=>{if(!document.hidden && (S.tab==='standings'||(S.tab==='bracket'&&!locked())))refreshPilot();},45000);
   const untilClose=Date.parse(pilot.closesAt)-Date.now();
   if(untilClose>0 && untilClose<2147483647)setTimeout(()=>{pilot.closed=true;renderAll();},untilClose);
 }

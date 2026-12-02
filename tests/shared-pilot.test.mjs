@@ -63,3 +63,26 @@ test('private winners, server deadline, entry ownership, ranks, concurrency and 
  assert.equal((await call('admin',admin)).json.entries.length,2);
  assert.deepEqual(standings([{id:'a',picks},{id:'b',picks}],picks).map(r=>r.rank),[1,1]);
 });
+
+test('an organizer closure locks entries, preserves contact updates and enables scoring',async()=>{
+ const db=memoryStore(),visitor='a'.repeat(64),admin='private-test-key';
+ const adminHash=createHash('sha256').update(admin).digest('hex');
+ const now=Date.parse(closesAt)-3600000, picks=logic.decode('0'.repeat(63));
+ async function call(action,key,body,time=now){
+   const req=new Request('https://example.org/api/pilot?action='+action,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+   const r=await handle(req,db,time,adminHash);return {status:r.status,body:await r.json()};
+ }
+ assert.equal((await call('entry',visitor,{picks,name:'Test',wechatId:'sample01'})).status,200);
+ assert.equal((await call('close',visitor,{})).status,403);
+ assert.equal((await call('board','')).body.closed,false);
+ const initial=await call('close',admin,{});
+ assert.equal(initial.status,200);assert.equal(initial.body.closesAt,new Date(now).toISOString());
+ assert.deepEqual((await call('close',admin,{},now+2000)).body,initial.body);
+ const board=(await call('board','')).body;
+ assert.equal(board.closed,true);assert.equal(board.board.length,1);assert.equal(board.board[0].rank,null);
+ assert.equal((await call('entry',visitor,{picks,name:'edit',wechatId:'sample02'})).status,409);
+ assert.equal((await call('entry','b'.repeat(64),{picks,name:'new',wechatId:'sample03'})).status,409);
+ assert.equal((await call('contact',visitor,{wechatId:'sample02'})).status,200);
+ assert.equal((await call('results',admin,{mode:'publish',version:0,picks})).status,200);
+ assert.equal((await call('board','')).body.board[0].correct,63);
+});

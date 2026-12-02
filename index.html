@@ -67,7 +67,7 @@
       <details class="card rules"><summary>Rules</summary><div class="rules-body">
         <p>Your bracket begins with 64 teams after the opening games. Teams advance through the Round of 64, Round of 32, Sweet 16, Elite 8, Final Four, and championship.</p>
         <p>Pick a winner for every game. Changing a winner clears later picks that depend on that team.</p>
-        <p>One entry per person. Pick all 63 winners by December 2, 2026 at 23:59 Beijing time. Each match with the organizer’s result bracket earns one point. The highest score wins the 500 yuan Bracket Battle prize. Tied scores share a rank.</p>
+        <p>One entry per person. Each match with the organizer’s result bracket earns one point. The highest score wins the 500 yuan Bracket Battle prize. Tied scores share a rank.</p>
       </div></details>
     </section>
 
@@ -119,7 +119,7 @@
     <section class="view" id="v-bracket">
       <section class="pilot-section" id="friends-pilot" aria-labelledby="pilotHeading">
         <div class="pilot-copy">
-          <div class="pilot-meta"><span>500 yuan prize</span><span class="live" id="liveBadge"><span id="liveWord">Open</span></span></div>
+          <div class="pilot-meta"><span>500 yuan prize</span><span class="live" id="liveBadge"><span id="liveWord">Checking…</span></span></div>
           <h2 class="sec-h" id="pilotHeading">Bracket Battle</h2>
           <p>Pick all 63 games with friends. The closest match to the organizer’s bracket wins.</p>
           <p class="pilot-deadline"><time datetime="2026-12-02T23:59:00+08:00">Closes Dec 2 at 23:59 Beijing time</time></p>
@@ -201,7 +201,7 @@
 
     <!-- ===== Standings ===== -->
     <section class="view" id="v-standings" hidden>
-      <div class="card section-intro"><p class="kicker">Bracket Battle</p><h2 class="sec-h">Leaderboard</h2><p class="sub">One point per correct pick. A perfect bracket earns 63 points. Tied scores share a rank.</p></div>
+      <div class="card section-intro" id="leaderboard"><p class="kicker">Bracket Battle</p><h2 class="sec-h">Leaderboard</h2><p class="sub">One point per correct pick. A perfect bracket earns 63 points. Tied scores share a rank.</p></div>
       <div class="card"><p class="kicker" id="boardProgress"></p><h3 id="myStanding">Your standing</h3><p id="boardStatus" role="status"></p><button class="btn" type="button" data-prize-contact hidden>Add my WeChat ID</button><ol id="leaderRows" class="leader-rows"></ol><button class="btn" id="boardRefresh" type="button">Refresh standings</button></div>
     </section>
   </div>
@@ -246,7 +246,7 @@
   <button type="button" data-go="standings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11h5v10M10 21V4h5v17M15 21V8h5v13"/></svg><span>Leaderboard</span></button>
 </nav>
 
-<script src="js/zh-dictionary.js?v=prizecontact"></script>
+<script src="js/zh-dictionary.js?v=pilot-close"></script>
 <script src="js/logic.js"></script>
 <script src="js/profiles.js"></script>
 <script src="js/players.js"></script>
@@ -254,11 +254,11 @@
 <script src="js/history-data.js"></script>
 <script src="js/camp.js"></script>
 <script src="js/experience.js"></script>
-<script src="js/guide.js"></script>
+<script src="js/guide.js?v=pilot-close"></script>
 <script src="js/discovery.js?v=tournament-banner"></script>
 <script src="js/remote.js"></script>
-<script src="js/pilot-client.js?v=prizecontact"></script>
-<script src="js/app.js?v=friendsection"></script>
+<script src="js/pilot-client.js?v=pilot-close"></script>
+<script src="js/app.js?v=pilot-close"></script>
 <script src="js/locale.js?v=friendsection"></script>
 </body>
 </html>

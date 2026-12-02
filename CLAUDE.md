@@ -5,7 +5,9 @@ The root opens in Simplified Chinese. The top-right switch offers US English. Th
 School names stay in English in both languages (requested November 27, 2026); `SCHOOL_ZH` in `js/zh-dictionary.js`
 holds each school's Chinese name, shown under the English name in its team profile. Never add school names to
 `ZH_COPY`. The 中 badge carries `translate="no"` so browser page translation leaves it alone.
-Entries close at 2026-12-03 00:00 Asia/Shanghai. Drafts stay in the browser. Submitted entries go to
+Entries close at 2026-12-03 00:00 Asia/Shanghai or earlier if the organizer closes the pilot. The protected
+`POST /api/pilot?action=close` records the first closure time in the active pilot store. The public
+`/#leaderboard` shows actual entries and waits for released results to assign ranks. Drafts stay in the browser. Submitted entries go to
 a site-wide Netlify Blobs store via the same-origin pilot function. A random browser credential owns an
 entry. Every new 500 RMB entry needs a private WeChat ID. The protected organizer view pairs it with
 the entrant and released rank. Public boards and analytics omit contact IDs. On the original browser,
