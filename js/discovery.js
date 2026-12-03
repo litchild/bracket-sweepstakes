@@ -4,7 +4,14 @@ function discoveryLink(text,url){const a=el('a','link',text);a.href=url;a.target
 function alumniPortrait(player){const wrap=el('span','alumni-face'),initials=el('span','',player.name.split(' ').map(s=>s[0]).slice(0,2).join(''));initials.setAttribute('aria-hidden','true');wrap.append(initials);const img=el('img');img.alt=player.name;img.width=130;img.height=95;img.loading='lazy';img.decoding='async';
   // Initials are only a fallback: hide them once the transparent portrait loads, so they never show through it.
   img.addEventListener('load',()=>wrap.classList.add('has-photo'));img.addEventListener('error',()=>{img.hidden=true;});img.src=player.photo;if(img.complete&&img.naturalWidth)wrap.classList.add('has-photo');wrap.append(img);return wrap;}
-function goSchoolGames(team){if($('teamDialog').open)$('teamDialog').close();S.br=TEAMS[team].br;S.round=1;navigateTo('bracket',false);renderBTabs();renderBracket();$('btabs').scrollIntoView({block:'start'});$('btabs').querySelector('[aria-selected="true"]')?.focus({preventScroll:true});}
+function goSchoolGames(team) {
+  if ($('teamDialog').open) $('teamDialog').close();
+  navigateTo('bracket', false);
+  if (locked()) { openManualSchool(team); return; }
+  S.br = TEAMS[team].br; S.round = 1; renderBTabs(); renderBracket();
+  const card = $('bracketView').querySelector('[data-game="' + openingMatch(team).id + '"]');
+  card?.scrollIntoView({block:'center'}); card?.querySelector('button')?.focus({preventScroll:true});
+}
 function schoolGamesButton(id){const b=el('button','btn',`Go to ${TEAMS[id].name}’s games`);b.type='button';b.addEventListener('click',()=>goSchoolGames(id));return b;}
 function openDiscovery(mode,school='all'){nbaSchool=school;nbaQuery='';nbaLimit=12;$('nbaSearch').value='';discoverMode=mode;renderDiscovery();navigateTo('explore');}
 function alumniRow(p){const b=el('button','connection-row');b.type='button';const words=el('span');words.append(el('b','',p.name),el('small','',`NBA · ${nbaTeamLabel(p)}`));b.append(alumniPortrait(p),words);b.setAttribute('aria-label',`View ${p.name} profile`);b.addEventListener('click',()=>showAlumniProfile(p.id));return b;}

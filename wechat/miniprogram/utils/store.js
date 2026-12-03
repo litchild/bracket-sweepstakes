@@ -15,7 +15,7 @@ function clean(value){
   const entries=Array.isArray(v.entries)?v.entries.filter(e=>e&&typeof e.name==='string').map(e=>({
     id:String(e.id||''),name:e.name.slice(0,24),picks:cleanPicks(e.picks),root:L.ROOTS[e.root]||e.root==='cn'?e.root:''
   })).filter(e=>L.countPicks(e.picks)===63).slice(0,100):[];
-  return {picks:cleanPicks(v.picks),practice,camp:Camp.cleanCampState(v.camp),entries,
+  return {cursor:L.G[v.cursor]?v.cursor:'',language:v.language==='en'?'en':'zh',picks:cleanPicks(v.picks),practice,camp:Camp.cleanCampState(v.camp),entries,
     results:cleanPicks(v.results),root:L.ROOTS[v.root]||v.root==='cn'?v.root:'',submittedId:String(v.submittedId||'')};
 }
 function load(){try{return clean(wx.getStorageSync(KEY));}catch(e){return clean(null);}}
@@ -28,10 +28,6 @@ function change(update){const state=load();update(state);return save(state);}
 function pick(gid,tid){return change(s=>{
   if(Object.keys(s.results).length||!L.G[gid]||L.cands(L.G[gid],s.picks).indexOf(tid)<0)return;
   s.picks=L.applyPick(s.picks,gid,tid);
-});}
-function autoFill(root,cnTeam){return change(s=>{
-  if(Object.keys(s.results).length)return;
-  s.picks=L.randomBracket(L.helperFor(root,cnTeam));s.root=root||'';
 });}
 function submit(name){
   const state=load(), text=String(name||'').trim().slice(0,24);
@@ -51,4 +47,4 @@ function quizPick(id,index){
   change(s=>{s.camp.quiz[id]=index;});return true;
 }
 function stats(){const s=load();return Camp.campStats(s.practice,s.camp);}
-module.exports={KEY,cleanPicks,clean,load,save,change,pick,autoFill,submit,practicePick,miniPick,quizPick,stats};
+module.exports={KEY,cleanPicks,clean,load,save,change,pick,submit,practicePick,miniPick,quizPick,stats};

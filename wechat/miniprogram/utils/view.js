@@ -14,5 +14,8 @@ function roots(){return L.ROOT_ORDER.map(id=>Object.assign({},L.ROOTS[id],{id,co
 function profile(event){const id=event.currentTarget.dataset.id;if(L.TEAMS[id])wx.navigateTo({url:'/pages/profile/index?id='+id});}
 function share(title,path){return {title,path:path||'/pages/home/index',imageUrl:'/assets/moments/michigan-champions.jpg'};}
 function go(page){wx.switchTab({url:'/pages/'+page+'/index'});}
+let pendingTeam='';
+function openMatch(team){if(L.TEAMS[team]){pendingTeam=team;go('bracket');}}
+function takeMatchTeam(){const id=pendingTeam;pendingTeam='';return id;}
 function copy(url){if(/^https:\/\//.test(url))wx.setClipboardData({data:url});}
-module.exports={team,historical,game,historyGame,roots,colors,profile,share,go,copy};
+module.exports={team,historical,game,historyGame,roots,colors,profile,share,go,openMatch,takeMatchTeam,copy};

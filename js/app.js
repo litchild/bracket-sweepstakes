@@ -5,7 +5,7 @@
 // ---------- state ----------
 const S = {
   tab: "bracket", br: "E", cbr: "E",
-  root: null, cnTeam: null, star: null, picks: {}, mode: "manual", helpOpen: false, helpTab: "random",
+  root: null, cnTeam: null, star: null, picks: {}, mode: "manual",
   dbState: "connecting", busy:false, winners:{},
   round: 1, seedOpen: false, fullBracket: true
 };
@@ -43,6 +43,7 @@ function fanTag(root, cnTeam) {
 
 // ---------- header ----------
 function renderLive() {
+  $("practice-picks").hidden = !locked();
   const N = pilot.board.length;
   $("liveWord").textContent = locked() ? "Closed" : pilot.loaded ? "Open" : "Checking…";
   document.querySelector('.pilot-deadline').hidden=locked();
@@ -56,66 +57,6 @@ function renderSeedTip() { $("seedBtn").setAttribute("aria-expanded", String(S.s
 $("seedBtn").addEventListener("click", () => { S.seedOpen = !S.seedOpen; renderSeedTip(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && S.seedOpen) { S.seedOpen = false; renderSeedTip(); $("seedBtn").focus(); } });
 
-// ---------- helper (auto-fill) ----------
-function helperSummary() {
-  if (S.root === "cn" && S.cnTeam) { const t = TEAMS[S.cnTeam]; return { title: `${t.name} is your champion`, sub: `${CN_PLAYERS[S.cnTeam]} · Edit any pick below.` }; }
-  if (S.root && ROOTS[S.root]) { const r = ROOTS[S.root]; return { title: `Rooting for ${r.zh} ${r.name}`, sub: "Bracket filled. Edit any pick below." }; }
-  if (S.root === "star" && S.cnTeam) { const t = TEAMS[S.cnTeam], p = NBA_ALUMNI.find(x => x.id === S.star); return { title: `${t.name} is your champion`, sub: `${p ? `${p.name}’s school` : "Your star’s school"} wins every game. Edit any pick below.` }; }
-  if (S.mode === "random" || S.mode === "seed") return { title: "Filled randomly", sub: "Edit any pick below." };
-  return { title: "Help me choose", sub: "Fill randomly, or start from an NBA star or a Chinese player." };
-}
-// "Fill randomly" is a pure coin flip; older drafts filled by seed reshuffle by seed.
-function fillRule() { return S.mode === "random" ? { coin: true } : helperFor(S.root, S.cnTeam); }
-function fillWith(root, cnTeam, star) {
-  if (locked()) return;
-  track("fill",root || "random");
-  const team = root === "cn" || root === "star";
-  S.root = root; S.cnTeam = team ? cnTeam : null; S.star = root === "star" ? star : null;
-  S.mode = root === "cn" ? "cn" : root === "star" ? "star" : root ? "region" : "random";
-  S.picks = randomBracket(fillRule());
-  // A random fill keeps the helper open so "Fill again" stays in reach; team fills close it.
-  S.helpOpen = !root && S.helpOpen; S.round = 1;
-  if (team && cnTeam) S.br = TEAMS[cnTeam].br;
-  saveDraft(); renderAllLocal();
-}
-function renderHelper() {
-  const sm = helperSummary();
-  $("hbTitle").textContent = sm.title; $("hbSub").textContent = sm.sub;
-  const bar = $("helperBar");
-  bar.setAttribute("aria-expanded", String(S.helpOpen && !locked())); bar.disabled = locked();
-  if (locked()) $("hbSub").textContent = "The entry deadline has passed.";
-  $("helperBody").hidden = !S.helpOpen || locked();
-  $("btnShuffle").hidden = !(S.root || S.mode === "random" || S.mode === "seed") || locked();
-  $("btnClear").disabled = locked(); $("btnClear").hidden = !countPicks(S.picks);
-  document.querySelectorAll("#helperSeg button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.h === S.helpTab)));
-  $("hRandom").hidden = S.helpTab !== "random"; $("hNba").hidden = S.helpTab !== "nba"; $("hCn").hidden = S.helpTab !== "cn";
-  $("btnRefill").hidden = !(S.mode === "random" && !S.root && countPicks(S.picks) === 63) || locked();
-  if (!S.helpOpen) return;
-  const so = $("starOpts"); so.textContent = "";
-  STAR_PICKS.forEach(pid => {
-    const p = NBA_ALUMNI.find(x => x.id === pid), t = TEAMS[p.team], b = el("button", "opt star-opt"); b.type = "button";
-    b.setAttribute("aria-pressed", String(S.root === "star" && S.star === pid));
-    b.setAttribute("aria-label", `${p.name}: make ${t.name} your champion`);
-    const words = el("span", "star-opt-words"); words.append(el("span", "opt-nm", p.name), el("span", "opt-meta", `${t.name} · ${t.seed} seed`));
-    b.append(alumniPortrait(p), words);
-    b.addEventListener("click", () => fillWith("star", p.team, pid));
-    so.append(b);
-  });
-  const co = $("cnOpts"); co.textContent = "";
-  CN_IDS.forEach(id => {
-    const t = TEAMS[id]; const b = el("button", "opt"); b.type = "button";
-    b.style.setProperty("--c", "var(--cn)"); b.setAttribute("aria-pressed", String(S.root === "cn" && S.cnTeam === id));
-    const top = el("span", "opt-top"); top.append(cnBadge(), document.createTextNode(`${t.seed} seed · ${BR[t.br].name} bracket`));
-    b.append(top, el("span", "opt-nm", t.name), el("span", "opt-meta", `Player: ${CN_PLAYERS[id]}`), el("span", "opt-go", `Pick ${t.name} to win it all`));
-    b.addEventListener("click", () => fillWith("cn", id));
-    const item=el('div','helper-player'); const info=el('button','link','Player profile');info.type='button';info.addEventListener('click',()=>showPlayerProfile(id));item.append(b,info);co.append(item);
-  });
-}
-$("helperBar").addEventListener("click", () => { if (locked()) return; S.helpOpen = !S.helpOpen; renderHelper(); });
-document.querySelectorAll("#helperSeg button").forEach(b => b.addEventListener("click", () => { S.helpTab = b.dataset.h; renderHelper(); }));
-$("btnSeed").addEventListener("click", () => fillWith(null, null));
-$("btnRefill").addEventListener("click", () => fillWith(null, null));
-$("btnShuffle").addEventListener("click", () => { if (locked()) return; S.picks = randomBracket(fillRule()); saveDraft(); renderAllLocal(); });
 $("btnClear").addEventListener("click", () => { if (locked()) return; S.picks = {}; S.root = null; S.cnTeam = null; S.star = null; S.mode = "manual"; S.br = "E"; S.round = 1; saveDraft(); renderAllLocal(); });
 
 // ---------- bracket ----------
@@ -252,6 +193,7 @@ document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click"
 // ---------- entry bar ----------
 function renderBar() {
   const n = countPicks(S.picks);
+  $("pilot-review").hidden = locked() && !n && !pilot.mine;
   $("pT").textContent = `${n} of 63 picked`; $("progMini").textContent = `${n} / 63`;
   $('shotMeter').setAttribute('aria-valuenow',String(n));
   $('shotMeter').setAttribute('aria-valuetext',`${n} of 63 games picked`);
@@ -331,7 +273,8 @@ function renderCrowd() {
 
 // ---------- render ----------
 function renderAllLocal() {
-  renderHelper(); renderBTabs(); renderBracket(); renderBar();
+  $("btnClear").hidden = locked() || !countPicks(S.picks);
+  renderBTabs(); renderBracket(); renderBar();
   updateJourney();
   if (S.tab === "crowd") renderCrowd();
   if (S.tab === "standings") renderPilotBoard();
@@ -339,6 +282,9 @@ function renderAllLocal() {
 function renderAll() { renderLive(); renderAllLocal(); }
 document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => navigateTo(t.dataset.tab)));
 
+initManual();
+$("practice-picks").hidden = !locked();
+$("pilot-review").open = !locked() || location.hash === "#pilot-picks";
 initGuide();
 renderAll();
 initPilot();

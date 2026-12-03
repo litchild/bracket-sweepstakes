@@ -31,6 +31,7 @@ async function refreshPilot() {
     if(data.mine && !countPicks(S.picks) && !load('bs-draft')){
       S.picks={...data.mine.picks}; S.root=data.mine.root==='manual'?null:data.mine.root;
       S.cnTeam=S.root?S.picks['F6-0']:null;
+      renderAllLocal();
     }
     if(data.mine && !$('pilotName').value)$('pilotName').value=data.mine.name;
   } catch {

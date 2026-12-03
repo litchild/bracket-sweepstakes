@@ -1389,3 +1389,44 @@ html:lang(zh) .j-num { line-height:.9; }
 .draft-card.is-top .draft-face .draft-logo .team-logo { width:30px; height:30px; }
 .prospect-head .draft-face .alumni-face { width:96px; height:96px; border-width:3px; }
 @media (max-width: 600px) { .draft-face .alumni-face { width:56px; height:56px; } .draft-card.is-top .draft-face .alumni-face { width:88px; height:88px; } }
+
+.pick-studio { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(230px,.85fr); gap:clamp(18px,4vw,56px); align-items:center; margin-bottom:22px; scroll-margin-top:70px; }
+.pick-court,.pick-sideline { min-width:0; }
+.pick-court { background:var(--surface); border:1px solid var(--line); border-top:5px solid var(--red); border-radius:14px; padding:clamp(16px,2.6vw,32px); }
+.court-heading,.court-stage,.court-nav,.court-pick,.court-alum { display:flex; align-items:center; }
+.court-heading,.court-stage { justify-content:space-between; gap:12px; }
+.court-heading .kicker,.pick-sideline .kicker { margin:0; }
+.court-count { font:bold 16px var(--display); font-variant-numeric:tabular-nums; }
+.pick-court h2,.pick-sideline h3 { font:italic 800 clamp(29px,4vw,48px)/1.08 var(--display); margin:8px 0; }
+.pick-sideline h3 { font-size:clamp(24px,3vw,34px); }
+.court-rule,.court-feedback { color:var(--muted); margin:0; line-height:1.4; }
+.pick-court progress { display:block; appearance:none; width:100%; height:5px; border:0; margin:16px 0; background:var(--line); color:var(--red); }
+.pick-court progress::-webkit-progress-bar { background:var(--line); }
+.pick-court progress::-webkit-progress-value { background:var(--red); }
+.pick-court progress::-moz-progress-bar { background:var(--red); }
+.court-stage { font-size:13px; font-weight:700; margin-bottom:8px; }
+.court-stage span:last-child { color:var(--muted); }
+.court-teams { display:grid; gap:8px; }
+.court-row { display:grid; grid-template-columns:minmax(0,1fr) 44px; align-items:stretch; border:1px solid var(--line); border-radius:10px; }
+.court-pick,.court-info,.court-alum { background:transparent; border:0; color:var(--ink); cursor:pointer; }
+.court-pick { text-align:left; border-radius:9px 0 0 9px; min-height:66px; gap:12px; padding:9px 12px; }
+.court-pick[aria-pressed="true"] { box-shadow:inset 4px 0 var(--red); background:var(--surface-2); }
+.court-pick .team-logo { width:36px; height:36px; flex:none; }
+.court-school,.court-alum > span:nth-child(2) { display:grid; gap:2px; }
+.court-school strong { font:700 20px/1.12 var(--display); }
+.court-school small,.court-alum small { color:var(--muted); }
+.court-check,.court-arrow { margin-left:auto; color:var(--red); font-weight:800; }
+.court-info { border-inline-start:1px solid var(--line); border-radius:0 9px 9px 0; font-size:19px; }
+.court-nav { margin-top:14px; gap:10px; }
+.court-nav button { flex:1; min-height:44px; }
+.court-nav button:disabled { opacity:.5; cursor:default; }
+.court-feedback { margin-top:10px; font-size:13px; min-height:1.4em; }
+.court-alum { gap:12px; width:100%; padding:7px 4px; text-align:left; min-height:54px; border-bottom:1px solid var(--line); }
+.court-alum .alumni-face { width:46px; height:46px; flex:none; }
+.pick-sideline .link { min-height:44px; }
+.pilot-review > summary { font-weight:700; cursor:pointer; padding:15px 0; }
+@media (max-width:650px) {
+  .pick-studio { grid-template-columns:minmax(0,1fr); gap:18px; scroll-margin-top:12px; }
+  .pick-sideline { padding:0 4px; }
+  .pick-court h2 { font-size:32px; }
+}

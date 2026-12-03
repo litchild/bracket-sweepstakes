@@ -17,11 +17,11 @@ WeChat device preview have not been performed. Use the IDE's actual package repo
 
 ## Included
 
-- Five native tabs: Home, Explore, My picks, Crowd and Standings.
+- The Mini Program opens on My picks in Chinese, with an English switch for the picking screen. Highlights, Explore, Crowd and Standings are secondary tabs.
 - Michigan's 2026 championship headline and eleven NCAA moment cards, each with its own detail screen.
 - Six historical practice games, a three-pick mini bracket, three quiz questions, 120 one-time practice XP,
   three levels and three badges. Practice never changes real bracket points.
-- All 63 editable bracket picks, round navigation, safe clearing of dependent picks, and region/player auto-fill.
+- Manual picks for all 63 matchups, local resume, previous-game review and automatic removal of invalid downstream picks. Jordan, Durant and Tatum shortcuts open their schools’ matchups without selecting a winner.
 - An interactive canvas region map with East labels inside the region, 64 school profiles and four player profiles.
 - Complete 2023–2026 archived brackets, champion paths, actual scores and source links.
 - Device-local entries, crowd predictions, tied leaderboard ranks and simulated tournament results.
@@ -62,7 +62,7 @@ with local substitutes for WeChat navigation and storage. It is not a substitute
 Browser preview state is separate from both the website and the WeChat app.
 
 The tests exercise native storage validation, real-pick dependencies, one-time practice rewards, entry updates,
-demo locking/scoring/reset, all years' champion paths, map label hit targets, player auto-fill and package assets.
+demo locking/scoring/reset, all years' champion paths, map label hit targets, manual school shortcuts and package assets.
 
 The generated data and bracket engine come from the website. If its data changes, run `npm install` in this
 folder, then `npm run sync` on macOS. The sync script uses the macOS `sips` utility for small mobile images;

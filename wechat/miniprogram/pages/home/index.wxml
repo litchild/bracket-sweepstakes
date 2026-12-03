@@ -1,4 +1,4 @@
-<view class="home-header"><view class="row between"><text class="home-wordmark">BRACKET SWEEPSTAKES</text><text class="concept">Student concept</text></view><text class="home-prize">Win 50,000 RMB</text><text class="small">Free bracket challenge · NCAA 2026 concept</text></view>
+<view class="home-header"><text class="home-wordmark">NCAA · 精彩瞬间</text></view>
 <view class="page">
   <text class="kicker">One loss. All the drama.</text><text class="title">This is March.</text>
   <button class="hero" bindtap="clip" data-id="michigan" aria-label="View Michigan's 2026 title game">

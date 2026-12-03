@@ -26,6 +26,8 @@ function page(name,wx,overrides={}){
   Object.keys(definition).filter(k=>typeof definition[k]==='function').forEach(k=>{instance[k]=definition[k].bind(instance);});
   return instance;
 }
+// A completed, pre-update draft must remain editable after the manual-flow migration.
+function loadLegacyDraft(){S.change(s=>{s.picks=L.randomBracket({cn:'W2'});s.root='cn';});}
 function event(dataset,value){return {currentTarget:{dataset},detail:{value}};}
 test('native bracket rules and tournament data match the reviewed website',()=>{
   assert.equal(fs.readFileSync(path.join(root,'utils/logic.js'),'utf8'),fs.readFileSync(path.resolve(__dirname,'../../js/logic.js'),'utf8'));
@@ -37,9 +39,9 @@ test('WeChat storage rejects invalid paths, unsafe drafts and incomplete entries
   const s=S.load();assert.deepEqual(s.picks,{'E1-1':'E8'});assert.deepEqual(s.practice,{});assert.deepEqual(s.camp.quiz,{});assert.deepEqual(s.camp.mini,{});assert.deepEqual(s.entries,[]);
 });
 test('native pick handler clears dependent winners and cannot pick an unavailable team',()=>{
-  const m=mock();S.autoFill('cn','W2');const ui=page('bracket',m.wx);ui.onShow();assert.equal(ui.data.count,63);
+  const m=mock();loadLegacyDraft();const ui=page('bracket',m.wx);ui.onShow();assert.equal(ui.data.count,63);
   const before=S.load().picks,first=L.GAMES.find(g=>g.srcT&&g.srcT.includes('W2')),other=first.srcT.find(id=>id!==before[first.id]);
-  ui.pick(event({game:first.id,id:other}));assert.equal(S.load().picks[first.id],other);assert.ok(ui.data.count<63);
+  ui.matchup(event({id:'W2'}));ui.pick(event({game:first.id,id:other}));assert.equal(S.load().picks[first.id],other);assert.ok(ui.data.count<63);
   const clean=JSON.stringify(S.load().picks);S.pick('F6-0','fake');assert.equal(JSON.stringify(S.load().picks),clean);
 });
 test('practice awards exactly 120 XP once, retries work, and real picks stay untouched',()=>{
@@ -59,16 +61,16 @@ test('Fan camp page reveals a score and loads earned progress after reopening',(
   reopened.next();assert.equal(reopened.data.index,1);
 });
 test('local entries require 63 valid picks and a name, update once, and survive next fan',()=>{
-  const m=mock();assert.equal(S.submit('Fan'),false);S.autoFill('cn','W2');assert.equal(S.submit('  '),false);
+  const m=mock();assert.equal(S.submit('Fan'),false);loadLegacyDraft();assert.equal(S.submit('  '),false);
   assert.equal(S.submit('Fan One'),true);assert.equal(S.submit('Fan One Updated'),true);assert.equal(S.load().entries.length,1);
   const ui=page('bracket',m.wx);ui.onShow();assert.equal(ui.data.dirty,false);
-  const g=L.GAMES.find(g=>g.srcT&&g.srcT.includes('W2'));ui.pick(event({game:g.id,id:g.srcT.find(id=>id!=='W2')}));
+  const g=L.GAMES.find(g=>g.srcT&&g.srcT.includes('W2'));ui.matchup(event({id:'W2'}));ui.pick(event({game:g.id,id:g.srcT.find(id=>id!=='W2')}));
   assert.equal(ui.data.dirty,true);assert.equal(S.load().entries[0].picks['F6-0'],'W2');
   ui.nextFan();assert.equal(S.load().entries.length,1);assert.equal(L.countPicks(S.load().picks),0);
-  S.autoFill('cn','W2');S.submit('Fan Two');const board=page('standings',m.wx);board.onShow();assert.equal(board.data.count,2);assert.equal(board.data.rows[0].rank,1);assert.equal(board.data.rows[1].rank,1);
+  loadLegacyDraft();S.submit('Fan Two');const board=page('standings',m.wx);board.onShow();assert.equal(board.data.count,2);assert.equal(board.data.rows[0].rank,1);assert.equal(board.data.rows[1].rank,1);
 });
 test('demo results lock native picks, score entries and reset without losing progress',()=>{
-  const m=mock();S.autoFill('cn','W2');S.submit('Fan');S.practicePick(0,C.practice[0].game.teams[0].id);
+  const m=mock();loadLegacyDraft();S.submit('Fan');S.practicePick(0,C.practice[0].game.teams[0].id);
   const ui=page('standings',m.wx);ui.onShow();ui.simulate();assert.equal(ui.data.decided,32);
   const before=JSON.stringify(S.load().picks);S.pick('E1-0',L.G['E1-0'].srcT[0]);assert.equal(JSON.stringify(S.load().picks),before);
   for(let i=0;i<5;i++)ui.simulate();assert.equal(ui.data.decided,63);assert.equal(ui.data.finished,true);assert.equal(ui.data.rows[0].points,L.score(S.load().entries[0].picks,S.load().results));
@@ -85,8 +87,8 @@ test('archives expose all 63 games per year and champion paths have six actual w
   const m=mock(),ui=page('archive',m.wx);for(const year of [2026,2025,2024,2023]){ui.onLoad({year});assert.equal(ui.data.games.length,6);assert.equal(C.archive[year].games.length,63);}
   ui.onLoad({year:2026});assert.equal(ui.data.champion.name,'Michigan');ui.mode(event({value:'full'}));assert.equal(ui.data.games.length,8);
 });
-test('player champion flow uses the existing Chinese-player rule and eleven clip pages load',()=>{
-  const m=mock(),ui=page('profile',m.wx);ui.onLoad({id:'W2',type:'player'});ui.champion();assert.equal(S.load().picks['F6-0'],'W2');assert.equal(m.navigations[0],'/pages/bracket/index');
+test('player profile opens the school matchup without making picks and eleven clip pages load',()=>{
+  const m=mock(),ui=page('profile',m.wx);ui.onLoad({id:'W2',type:'player'});ui.matchup();const bracket=page('bracket',m.wx);bracket.onShow();assert.equal(bracket.data.current,L.openingMatch('W2').id);assert.equal(bracket.data.count,0);assert.equal(m.navigations[0],'/pages/bracket/index');
   const clip=page('clip',m.wx);C.moments.forEach(moment=>{clip.onLoad({id:moment.id});assert.equal(clip.data.moment.id,moment.id);assert.equal(clip.data.playing,false);assert.equal(clip.data.videoUrl,'');});
 });
 test('native video creates playback only on Play and stops when leaving or changing clips',()=>{
@@ -115,4 +117,26 @@ test('configured native pages, local assets and tab icons fit a conservative 2 M
   assert.equal(app.tabBar.list.length,5);for(const tab of app.tabBar.list){assert.ok(fs.existsSync(path.join(root,tab.iconPath)));assert.ok(fs.existsSync(path.join(root,tab.selectedIconPath)));}
   for(const id of Object.keys(L.TEAMS))assert.ok(fs.existsSync(path.join(root,'assets/teams/'+id+'.png')));
   for(const moment of C.moments)assert.ok(fs.existsSync(path.join(root,moment.poster)));
+});
+
+test('manual play finishes all 63 games from a star matchup and resumes after reopening',()=>{
+  const m=mock(),ui=page('bracket',m.wx);ui.onShow();
+  assert.equal(ui.data.language,'zh');ui.matchup(event({id:'W11'}));
+  assert.equal(ui.data.count,0);
+  const share=ui.onShareAppMessage();assert.match(share.title,/Texas/);
+  const receiver=page('bracket',m.wx);receiver.onLoad({team:share.path.split('=')[1]});receiver.onShow();
+  assert.equal(receiver.data.current,ui.data.current);assert.equal(receiver.data.count,0);
+  ui.language();assert.equal(ui.data.language,'en');
+  for(let n=0;n<63;n++){
+    const game=ui.data.match;
+    assert.ok(game.teams.every(t=>t.id));assert.equal(ui.data.count,n);
+    ui.pick(event({game:game.id,id:game.teams[0].id}));
+    if(n===10){
+      const resumed=page('bracket',m.wx);resumed.onShow();
+      assert.equal(resumed.data.current,game.id);assert.equal(resumed.data.count,11);assert.equal(resumed.data.language,'en');
+    }
+    if(n<62)ui.next();
+  }
+  assert.equal(ui.data.count,63);assert.ok(S.load().picks['F6-0']);
+  assert.equal(S.load().entries.length,0);assert.equal(ui.data.nextEnabled,false);
 });
