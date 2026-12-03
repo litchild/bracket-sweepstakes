@@ -24,10 +24,6 @@ Page({
   profile:V.profile,
   player(e){wx.navigateTo({url:'/pages/profile/index?id='+e.currentTarget.dataset.id+'&type=player'});},
   archive(){wx.navigateTo({url:'/pages/archive/index'});},
-  root(){
-    const action=()=>{S.autoFill(this.data.region);V.go('bracket');};
-    if(L.countPicks(S.load().picks))wx.showModal({title:'Pick for the '+this.data.selected.name+'?',content:'This replaces your draft with 63 region-based picks. You can edit each one.',success:r=>{if(r.confirm)action();}});else action();
-  },
   mapTouch(e){const t=e.touches&&e.touches[0];if(!t)return;const key=Map.regionAt(t.x*640/this.data.mapWidth,t.y*640/this.data.mapWidth);if(key){this.setData({region:key});this.refresh();}},
   drawMap(){
     if(!this.mapReady||this.data.section!=='regions'||this.data.meaning!=='home')return;

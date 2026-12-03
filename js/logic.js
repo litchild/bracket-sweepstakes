@@ -34,6 +34,32 @@ addGame({ id: "F5-1", round: 5, br: "F", idx: 1, srcG: ["W4-0", "M4-0"] });
 addGame({ id: "F6-0", round: 6, br: "F", idx: 0, srcG: ["F5-0", "F5-1"] });
 
 function cands(g, sel) { return g.srcT ? g.srcT.slice() : g.srcG.map(s => sel[s]); }
+// Play two opening matchups, then meet their winners in the next round.
+const PICK_ORDER = [];
+function visitMatch(game) {
+  for (const source of game.srcG || []) visitMatch(G[source]);
+  PICK_ORDER.push(game);
+}
+visitMatch(G["F6-0"]);
+
+function manualMatch(picks, requested) {
+  const ready = game => cands(game, picks).every(Boolean);
+  if (G[requested] && ready(G[requested])) return G[requested];
+  return PICK_ORDER.find(game => !picks[game.id] && ready(game)) || G["F6-0"];
+}
+function adjacentMatch(picks, current, direction) {
+  const ready = PICK_ORDER.filter(game => cands(game, picks).every(Boolean));
+  const index = ready.findIndex(game => game.id === current);
+  return ready[index + direction] || null;
+}
+function nextManualMatch(picks, current) {
+  const index = PICK_ORDER.findIndex(game => game.id === current);
+  const pending = game => !picks[game.id] && cands(game, picks).every(Boolean);
+  return PICK_ORDER.slice(index + 1).find(pending) || PICK_ORDER.find(pending) || adjacentMatch(picks, current, 1);
+}
+function openingMatch(team) {
+  return GAMES.find(game => game.srcT && game.srcT.includes(team));
+}
 function strength(tid) { return Math.pow(TEAMS[tid].seed, -1.2); }
 function helperFor(root, cnTeam) {
   if (root === "cn" && cnTeam && CN_PLAYERS[cnTeam]) return { cn: cnTeam };
@@ -111,6 +137,6 @@ function latestRound(win) { const ids = decidedIds(win); return ids.length ? Mat
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { ROOTS, ROOT_ORDER, BR, RX, ROUND_NAME, POINTS, CN_PLAYERS, CN_IDS, TEAMS, GAMES, G,
-    cands, strength, helperFor, winProb, randomBracket, applyPick, encode, decode, countPicks, decidedIds,
+    manualMatch, adjacentMatch, nextManualMatch, openingMatch, cands, strength, helperFor, winProb, randomBracket, applyPick, encode, decode, countPicks, decidedIds,
     isPerfect, score, eliminated, lostIn, nextRound, packSim, unpackSim, latestRound };
 }

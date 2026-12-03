@@ -1,5 +1,17 @@
 // English interface strings and their Simplified Chinese translations.
 const ZH_COPY = Object.fromEntries(`
+Bracket practice|模拟预测
+Practice picks|模拟预测进度
+Who advances?|谁能晋级？
+Tap the team you think will win. Your winners meet in the next round.|点选你看好的球队。你选出的胜队将在下一轮相遇。
+Previous game|上一场
+Next game →|下一场 →
+Practice only. Saved on this device.|这是练习，你的选择会保存在这台设备上。
+NBA connections|NBA 球星的母校
+Start with a star you know.|从熟悉的球星开始
+Explore all NBA alumni →|查看全部 NBA 校友 →
+View my Bracket Battle picks|查看我的好友擂台赛预测
+National finals|全国决赛阶段
 March Madness 2027 · 50,000 RMB Bracket Challenge|2027 疯狂三月 · 50,000元篮球预测挑战
 One shot to win 50,000 RMB when March Madness starts in March 2027. Play Bracket Battle with friends for 500 yuan by December 2.|2027年3月，参加疯狂三月预测挑战，赢取50,000元大奖。好友预测擂台赛奖金为500元，12月2日报名截止。
 March Madness 2027|2027 疯狂三月

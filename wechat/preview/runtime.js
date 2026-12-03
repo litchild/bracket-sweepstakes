@@ -119,5 +119,5 @@
   };
   document.getElementById('back').onclick=()=>{if(current.instance.onUnload)current.instance.onUnload();const back=stack.pop();if(back){current=back;document.getElementById('screen-title').textContent=titleFor(current.path);current.instance.onShow&&current.instance.onShow();render();window.scrollTo(0,0);}};
   window.addEventListener('resize',()=>{if(current&&current.instance.onResize)current.instance.onResize({size:{windowWidth:phone.clientWidth}});schedule();});
-  const initial=new URLSearchParams(location.search).get('page');open('/pages/'+(initial||'home')+'/index',false);
+  const initial=new URLSearchParams(location.search).get('page');open(initial ? '/pages/'+initial+'/index' : '/'+bundle.config.pages[0],false);
 })().catch(error=>{console.error(error);document.getElementById('mini-content').textContent='Preview error: '+error.message;});

@@ -1,8 +1,8 @@
 {
   "pages": [
+    "pages/bracket/index",
     "pages/home/index",
     "pages/explore/index",
-    "pages/bracket/index",
     "pages/crowd/index",
     "pages/standings/index",
     "pages/learn/index",
@@ -22,11 +22,36 @@
     "selectedColor": "#CF2632",
     "backgroundColor": "#FFFFFF",
     "list": [
-      {"pagePath":"pages/home/index","text":"Home","iconPath":"assets/nav/home.png","selectedIconPath":"assets/nav/home-active.png"},
-      {"pagePath":"pages/explore/index","text":"Explore","iconPath":"assets/nav/explore.png","selectedIconPath":"assets/nav/explore-active.png"},
-      {"pagePath":"pages/bracket/index","text":"My picks","iconPath":"assets/nav/bracket.png","selectedIconPath":"assets/nav/bracket-active.png"},
-      {"pagePath":"pages/crowd/index","text":"Crowd","iconPath":"assets/nav/crowd.png","selectedIconPath":"assets/nav/crowd-active.png"},
-      {"pagePath":"pages/standings/index","text":"Standings","iconPath":"assets/nav/standings.png","selectedIconPath":"assets/nav/standings-active.png"}
+      {
+        "pagePath": "pages/bracket/index",
+        "text": "我的预测",
+        "iconPath": "assets/nav/bracket.png",
+        "selectedIconPath": "assets/nav/bracket-active.png"
+      },
+      {
+        "pagePath": "pages/home/index",
+        "text": "精彩瞬间",
+        "iconPath": "assets/nav/home.png",
+        "selectedIconPath": "assets/nav/home-active.png"
+      },
+      {
+        "pagePath": "pages/explore/index",
+        "text": "发现",
+        "iconPath": "assets/nav/explore.png",
+        "selectedIconPath": "assets/nav/explore-active.png"
+      },
+      {
+        "pagePath": "pages/crowd/index",
+        "text": "人气",
+        "iconPath": "assets/nav/crowd.png",
+        "selectedIconPath": "assets/nav/crowd-active.png"
+      },
+      {
+        "pagePath": "pages/standings/index",
+        "text": "排名",
+        "iconPath": "assets/nav/standings.png",
+        "selectedIconPath": "assets/nav/standings-active.png"
+      }
     ]
   },
   "style": "v2",

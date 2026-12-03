@@ -27,7 +27,7 @@ function updateJourney() {
   document.querySelectorAll('[data-step]').forEach(b => {
     if (b.dataset.step === S.tab) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
   });
-  document.querySelector('.bar').hidden = S.tab !== 'bracket';
+  document.querySelector('.bar').hidden = S.tab !== 'bracket' || locked();
   document.querySelectorAll('.mobile-nav button').forEach(b=>{
     if (b.dataset.go === S.tab) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
   });
@@ -85,8 +85,7 @@ function showPlayerProfile(id) {
   for(const [label,value] of [['Position',p.position],['Height',p.height],['Year',p.year]]) {const f=el('div');f.append(el('dt','',label),el('dd','',value));facts.append(f);} body.append(facts);
   body.append(el('p','player-story',p.story),el('p','kicker',p.statLabel));
   const stats=el('div','profile-records player-stats'); p.stats.forEach(([value,label])=>{const d=el('div');d.append(el('strong','',value),el('small','',label));stats.append(d);});body.append(stats);
-  const fill=el('button','btn red player-pick',`Pick ${t.name} as champion`);fill.type='button';fill.disabled=locked();
-  fill.addEventListener('click',()=>{$('teamDialog').close();navigateTo('bracket');fillWith('cn',id);});body.append(fill,el('p','sub roster-note','Auto-fills all 63 picks. You can edit each one.'));
+  body.append(schoolGamesButton(id));
   const source=el('a','link profile-link','Official player bio ↗');source.href=p.source;source.target='_blank';source.rel='noopener noreferrer';
   body.append(source,el('p','sub roster-note',`2026–27 roster · Photo: ${p.credit}`));finishProfile();
 }

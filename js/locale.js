@@ -5,6 +5,7 @@ const originals=new WeakMap();
 const initialEnglish = Object.fromEntries(Object.entries(ZH_COPY).map(([en,zh])=>[zh,en]));
 const attributes=['aria-label','aria-valuetext','placeholder','title','alt'];
 const formats=[
+  [/^(.+) advances\.$/,'$1 晋级。'], [/^Your champion: (.+)$/,'你选的冠军：$1'],
   [/^(\d+) of 63 (?:games )?picked$/, '已选 $1 / 63 场'],
   [/^(\d+) of 3 picked · Choose your champion\.$/,'已选 $1 / 3 场，选出你的冠军。'],
   [/^Pick (\d+) winners?\.$/,'还需选出 $1 支胜队。'],
