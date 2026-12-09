@@ -1,6 +1,9 @@
 // English interface strings and their Simplified Chinese translations.
 const ZH_COPY = Object.fromEntries(`
 Bracket practice|模拟预测
+Open full bracket|打开完整对阵图
+Back to one matchup|返回单场预测
+Full practice bracket|完整练习对阵图
 Practice picks|模拟预测进度
 Who advances?|谁能晋级？
 Tap the team you think will win. Your winners meet in the next round.|点选你看好的球队。你选出的胜队将在下一轮相遇。

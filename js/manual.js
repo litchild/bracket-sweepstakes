@@ -36,6 +36,12 @@ function initManual() {
   renderManual();
 }
 function saveManual() { store(manualDraftKey, {picks:practicePicks, current:practiceMatch.id}); }
+function selectPracticeWinner(game, team) {
+  practiceMatch = game;
+  practicePicks = applyPick(practicePicks, game.id, team);
+  saveManual();
+  renderManual();
+}
 function moveManual(game) {
   if (!game) return;
   practiceMatch = game;
@@ -43,6 +49,11 @@ function moveManual(game) {
   $('manual-teams').querySelector('button').focus({preventScroll:true});
 }
 function openManualSchool(team) {
+  if (inPracticeGrid()) {
+    history.replaceState(null, '', '#practice-picks');
+    setPracticeGrid(false);
+    renderAllLocal();
+  }
   moveManual(openingMatch(team));
   $('practice-picks').scrollIntoView({block:'start'});
 }
@@ -65,8 +76,7 @@ function renderManual() {
     check.setAttribute('aria-hidden','true');
     button.append(teamLogo(id), words, check);
     button.addEventListener('click', () => {
-      practicePicks = applyPick(practicePicks, game.id, id);
-      saveManual(); renderManual();
+      selectPracticeWinner(game, id);
       teams.querySelector('[data-team="' + id + '"]').focus({preventScroll:true});
     });
     const info = el('button','court-info','ⓘ'); info.type = 'button';

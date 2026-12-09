@@ -7,7 +7,7 @@ const S = {
   tab: "bracket", br: "E", cbr: "E",
   root: null, cnTeam: null, star: null, picks: {}, mode: "manual",
   dbState: "connecting", busy:false, winners:{},
-  round: 1, seedOpen: false, fullBracket: true
+  round: 1, seedOpen: false, fullBracket: true, practiceGrid: false
 };
 const $ = id => document.getElementById(id);
 const fmt = n => Number(n).toLocaleString("en-US");
@@ -43,7 +43,6 @@ function fanTag(root, cnTeam) {
 
 // ---------- header ----------
 function renderLive() {
-  $("practice-picks").hidden = !locked();
   const N = pilot.board.length;
   $("liveWord").textContent = locked() ? "Closed" : pilot.loaded ? "Open" : "Checking…";
   document.querySelector('.pilot-deadline').hidden=locked();
@@ -60,25 +59,54 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && S.seedOpen
 $("btnClear").addEventListener("click", () => { if (locked()) return; S.picks = {}; S.root = null; S.cnTeam = null; S.star = null; S.mode = "manual"; S.br = "E"; S.round = 1; saveDraft(); renderAllLocal(); });
 
 // ---------- bracket ----------
+function inPracticeGrid() { return S.practiceGrid && locked(); }
+function bracketPicks() { return inPracticeGrid() ? practicePicks : S.picks; }
+function setPracticeGrid(show) {
+  S.practiceGrid = show;
+  S.br = show ? practiceMatch.br : "E";
+  S.round = show && S.br !== "F" ? practiceMatch.round : 1;
+  S.fullBracket = show || !PHONE.matches;
+}
+function placeBracketCard() {
+  const practice = inPracticeGrid();
+  const card = $("bracketCard"), section = $("full-bracket"), review = $("pilot-review");
+  const parent = practice ? section : review;
+  if (card.parentElement !== parent) {
+    if (practice) review.open = false;
+    parent.append(card);
+  }
+  section.hidden = !practice;
+  $("practice-picks").hidden = !locked() || practice;
+  $("fullPracticeScope").hidden = !practice;
+  $("pilot-picks").textContent = practice ? "Full practice bracket" : "Your bracket";
+}
+
 function teamBtn(g, tid, elim) {
   if (!tid) { const d = el("div", "team tbd"); d.append(el("span", "seed", ""), el("span", "tn", "To be picked")); return d; }
   const t = TEAMS[tid];
   const b = el("button", "team"); b.type = "button";
   b.style.setProperty("--c", teamColor(t));
-  if (S.picks[g.id] === tid) b.classList.add("picked");
-  if (isMine(tid)) b.classList.add("mine");
+  const practice = inPracticeGrid(), picked = bracketPicks()[g.id] === tid;
+  if (picked) b.classList.add("picked");
+  if (!practice && isMine(tid)) b.classList.add("mine");
   if (elim.has(tid)) b.classList.add("lost");
-  b.setAttribute("aria-pressed", String(S.picks[g.id] === tid));
+  b.setAttribute("aria-pressed", String(picked));
   b.title = `${t.name}, ${t.seed} seed${CN_PLAYERS[tid] ? `, Chinese player: ${CN_PLAYERS[tid]}` : ""}`;
   const hint = typeof alumniHint === "function" ? alumniHint(tid) : [];
   const name = el("span", "tn-wrap"); name.append(el("span", "tn", t.name)); if (hint.length) name.append(el("span", "tn-hint", `NBA: ${hint.join(", ")}`));
   b.append(el("span", "seed", String(t.seed)), teamLogo(tid), name);
   const check=el('span','pick-check','✓');check.setAttribute('aria-hidden','true');b.append(check);
-  b.disabled = locked();
+  b.disabled = practice ? !cands(g, practicePicks).every(Boolean) : locked();
   b.setAttribute("aria-label", `Pick ${t.name}, seed ${t.seed}`);
   b.addEventListener("click", () => {
-    hideTeamPeek(); S.picks = applyPick(S.picks, g.id, tid); if (!S.root) S.mode = "manual";
-    saveDraft(); renderAllLocal();
+    if (inPracticeGrid()) {
+      selectPracticeWinner(g, tid);
+      renderBTabs(); renderBracket();
+    } else {
+      if (locked()) return;
+      S.picks = applyPick(S.picks, g.id, tid); if (!S.root) S.mode = "manual";
+      saveDraft(); renderAllLocal();
+    }
     const selected = document.querySelector(`[data-game="${g.id}"] [data-pick="${tid}"]`);
     selected?.classList.add('just-picked'); selected?.focus({ preventScroll: true });
   });
@@ -90,8 +118,9 @@ function teamBtn(g, tid, elim) {
   return row;
 }
 function gameCard(g, elim) {
-  const c = cands(g, S.picks); const d = el("div", "game"); d.dataset.game = g.id; const w = S.winners[g.id];
-  if (w && S.picks[g.id]) d.classList.add(S.picks[g.id] === w ? "ok" : "miss");
+  const picks = bracketPicks(), c = cands(g, picks);
+  const d = el("div", "game"); d.dataset.game = g.id; const w = inPracticeGrid() ? null : S.winners[g.id];
+  if (w && picks[g.id]) d.classList.add(picks[g.id] === w ? "ok" : "miss");
   c.forEach(t => d.append(teamBtn(g, t, elim)));
   if (typeof faceoffReady === "function" && faceoffReady(c[0], c[1])) {
     const f = el("button", "faceoff-link", `NBA alumni face-off: ${TEAMS[c[0]].name} vs. ${TEAMS[c[1]].name}`); f.type = "button";
@@ -103,13 +132,13 @@ function renderBTabs() {
   const box = $("btabs"); box.textContent = "";
   RX.concat("F").forEach(X => {
     const b = el("button", "pill"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(S.br === X));
-    b.append(el("span", null, X === "F" ? "Final Four" : BR[X].name), el("span", "c", `${countPicks(S.picks, X)}/${X === "F" ? 3 : 15}`));
+    b.append(el("span", null, X === "F" ? "Final Four" : BR[X].name), el("span", "c", `${countPicks(bracketPicks(), X)}/${X === "F" ? 3 : 15}`));
     b.addEventListener("click", () => { S.br = X; S.round = openRound(X); renderBTabs(); renderBracket(); });
     box.append(b);
   });
 }
 function champBanner() {
-  const champ = S.picks["F6-0"] ? TEAMS[S.picks["F6-0"]] : null;
+  const champ = TEAMS[bracketPicks()["F6-0"]];
   const ch = el("div", "champ"); const left = el("div");
   left.append(el("div", "k", "Your champion"), el("div", "v", champ ? champ.name : "Not picked yet"));
   ch.append(left);
@@ -119,11 +148,11 @@ function champBanner() {
 // Phone view (600px wide or less): one round at a time as full-width cards. Wider screens keep the four-column bracket.
 const PHONE = typeof matchMedia === "function" ? matchMedia("(max-width: 600px)") : { matches: false };
 function roundGames(X, r) { return GAMES.filter(g => g.br === X && g.round === r); }
-function roundDone(X, r) { return roundGames(X, r).every(g => S.picks[g.id]); }
+function roundDone(X, r) { return roundGames(X, r).every(g => bracketPicks()[g.id]); }
 function openRound(X) { if (X === "F") return 1; for (let r = 1; r <= 4; r++) if (!roundDone(X, r)) return r; return 1; }
 function goTo(X, r) { S.br = X; S.round = r; renderBTabs(); renderBracket(); const target = $(X === "F" ? "btabs" : "rndTabs"); target.scrollIntoView({ block: "start" }); target.querySelector('[aria-selected="true"]')?.focus({ preventScroll: true }); }
 function renderPhoneBracket(view, elim) {
-  const tabs = $("rndTabs"); const X = S.br;
+  const tabs = $("rndTabs"), X = S.br, picks = bracketPicks();
   if (X === "F") {
     const stack = el("div", "rlist");
     const mk = (gid, label) => { const w = el("div"); w.append(el("div", "lab", label), gameCard(G[gid], elim)); return w; };
@@ -136,12 +165,12 @@ function renderPhoneBracket(view, elim) {
     const games = roundGames(X, r);
     const b = el("button", "rnd"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(S.round === r));
     b.setAttribute('aria-label', ROUND_NAME[r]);
-    b.append(el("span", null, PHONE.matches ? {1:'64 teams',2:'32 teams',3:'Sweet 16',4:'Elite 8'}[r] : ROUND_NAME[r]), el("span", "c", `${games.filter(g => S.picks[g.id]).length}/${games.length}`));
+    b.append(el("span", null, PHONE.matches ? {1:'64 teams',2:'32 teams',3:'Sweet 16',4:'Elite 8'}[r] : ROUND_NAME[r]), el("span", "c", `${games.filter(g => picks[g.id]).length}/${games.length}`));
     b.addEventListener("click", () => { S.round = r; renderBracket(); $("rndTabs").querySelector('[aria-selected="true"]')?.focus({ preventScroll: true }); });
     tabs.append(b);
   }
   const games = roundGames(X, S.round); const list = el("div", "rlist");
-  if (games.some(g => !cands(g, S.picks).every(Boolean))) {
+  if (games.some(g => !cands(g, picks).every(Boolean))) {
     const help = el('div', 'round-recovery');
     const back = el('button', 'btn ghost', 'Finish the previous round →'); back.type = 'button';
     back.addEventListener('click', () => goTo(X, openRound(X)));
@@ -161,17 +190,23 @@ if (PHONE.addEventListener) PHONE.addEventListener("change", () => { renderBTabs
 S.fullBracket = !PHONE.matches;
 function renderBracket() {
   hideTeamPeek();
-  const view = $("bracketView"); view.textContent = ""; const elim = eliminated(S.winners);
+  const view = $("bracketView"), picks = bracketPicks(), count = countPicks(picks);
+  view.textContent = "";
+  const elim = inPracticeGrid() ? new Set() : eliminated(S.winners);
+  $("progMini").textContent = `${count} / 63`;
+  $("shotMeter").setAttribute("aria-valuenow", String(count));
+  $("shotMeter").setAttribute("aria-valuetext", `${count} of 63 games picked`);
+  $("shotMeter").style.setProperty("--completion", `${count / 63 * 100}%`);
   $("rndTabs").textContent = ""; $("rndTabs").hidden = true;
   const guided = !S.fullBracket;
   view.classList.toggle("phone", guided); view.classList.toggle("full", !guided);
   document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.view === "full") === S.fullBracket)));
-  const done = S.br === "F" ? countPicks(S.picks, "F") : roundGames(S.br, S.round).filter(g => S.picks[g.id]).length;
+  const done = S.br === "F" ? countPicks(picks, "F") : roundGames(S.br, S.round).filter(g => picks[g.id]).length;
   const total = S.br === "F" ? 3 : roundGames(S.br, S.round).length;
-  $("roundCoach").textContent = countPicks(S.picks) === 63 ? "All 63 picked. Your bracket is ready." : S.br === "F" ? `${done} of 3 picked · Choose your champion.` : done === total ? "Round complete. Next round below ↓" : `Pick ${total - done} winner${total - done === 1 ? "" : "s"}.`;
+  $("roundCoach").textContent = count === 63 ? "All 63 picked. Your bracket is ready." : S.br === "F" ? `${done} of 3 picked · Choose your champion.` : done === total ? "Round complete. Next round below ↓" : `Pick ${total - done} winner${total - done === 1 ? "" : "s"}.`;
   if (guided) { renderPhoneBracket(view, elim); return; }
   if (PHONE.matches) view.append(el("p", "swipe-hint", "Swipe sideways for later rounds →"));
-  if (S.br !== "F") $("roundCoach").textContent = countPicks(S.picks) === 63 ? "All 63 picked. Your bracket is ready." : `${BR[S.br].name}: pick every game. Winners move right.`;
+  if (S.br !== "F") $("roundCoach").textContent = count === 63 ? "All 63 picked. Your bracket is ready." : `${BR[S.br].name}: pick every game. Winners move right.`;
   if (S.br !== "F") {
     const grid = el("div", "bracket");
     for (let r = 1; r <= 4; r++) {
@@ -194,10 +229,7 @@ document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click"
 function renderBar() {
   const n = countPicks(S.picks);
   $("pilot-review").hidden = locked() && !n && !pilot.mine;
-  $("pT").textContent = `${n} of 63 picked`; $("progMini").textContent = `${n} / 63`;
-  $('shotMeter').setAttribute('aria-valuenow',String(n));
-  $('shotMeter').setAttribute('aria-valuetext',`${n} of 63 games picked`);
-  $('shotMeter').style.setProperty('--completion',`${n / 63 * 100}%`);
+  $("pT").textContent = `${n} of 63 picked`;
   $("pM").style.width = `${(n / 63) * 100}%`;
   const btn = $("btnEnter");
   const same = pilot.mine && encode(pilot.mine.picks) === encode(S.picks) && n === 63;
@@ -273,6 +305,7 @@ function renderCrowd() {
 
 // ---------- render ----------
 function renderAllLocal() {
+  placeBracketCard();
   $("btnClear").hidden = locked() || !countPicks(S.picks);
   renderBTabs(); renderBracket(); renderBar();
   updateJourney();
@@ -283,8 +316,25 @@ function renderAll() { renderLive(); renderAllLocal(); }
 document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => navigateTo(t.dataset.tab)));
 
 initManual();
-$("practice-picks").hidden = !locked();
 $("pilot-review").open = !locked() || location.hash === "#pilot-picks";
+if (locked() && location.hash === "#full-bracket") setPracticeGrid(true);
+window.addEventListener("hashchange", () => {
+  if (!locked() || !["#full-bracket", "#practice-picks", "#pilot-picks"].includes(location.hash)) return;
+  const full = location.hash === "#full-bracket";
+  if (full !== S.practiceGrid) setPracticeGrid(full);
+  if (location.hash === "#pilot-picks") $("pilot-review").open = true;
+  if (S.tab === "bracket") renderAllLocal();
+  else navigateTo("bracket", false);
+  $(location.hash.slice(1)).scrollIntoView({block:"start"});
+});
+$("pilot-review").addEventListener("toggle", () => {
+  if (!$("pilot-review").open || !inPracticeGrid()) return;
+  history.replaceState(null, "", "#pilot-picks");
+  setPracticeGrid(false);
+  renderAllLocal();
+  $("pilot-review").scrollIntoView({block:"start"});
+});
 initGuide();
 renderAll();
+if (inPracticeGrid()) requestAnimationFrame(() => $("full-bracket").scrollIntoView({block:"start"}));
 initPilot();
