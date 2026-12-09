@@ -2,7 +2,7 @@
 const ZH_COPY = Object.fromEntries(`
 Bracket practice|模拟预测
 Open full bracket|打开完整对阵图
-Back to one matchup|返回单场预测
+One matchup at a time|逐场预测
 Full practice bracket|完整练习对阵图
 Practice picks|模拟预测进度
 Who advances?|谁能晋级？
