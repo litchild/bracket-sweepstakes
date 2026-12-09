@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>March Madness 2027 · 50,000 RMB Bracket Challenge</title>
 <meta name="description" content="One shot to win 50,000 RMB when March Madness starts in March 2027. Play Bracket Battle with friends for 500 yuan by December 2.">
-<link rel="stylesheet" href="css/styles.css?v=manual-match">
+<link rel="stylesheet" href="css/styles.css?v=full-practice">
 </head>
 <body>
 <header class="hero tournament-hero">
@@ -122,6 +122,7 @@
           <div class="court-heading"><p class="kicker">Bracket practice</p><span class="court-count" id="manual-count"></span></div>
           <h2 id="manual-title" tabindex="-1">Who advances?</h2>
           <p class="court-rule">Tap the team you think will win. Your winners meet in the next round.</p>
+          <a class="btn" id="openFullPractice" href="#full-bracket">Open full bracket</a>
           <progress id="manual-progress" max="63" value="0" aria-label="Practice picks"></progress>
           <div class="court-stage"><span id="manual-region"></span><span id="manual-round"></span></div>
           <div id="manual-teams" class="court-teams"></div>
@@ -133,6 +134,9 @@
           <div id="manual-stars"></div>
           <button type="button" class="link" data-discover-go="nba">Explore all NBA alumni →</button>
         </aside>
+      </section>
+      <section id="full-bracket" class="practice-overview" hidden>
+        <a class="link" href="#practice-picks">Back to one matchup</a>
       </section>
       <section class="pilot-section" id="friends-pilot" aria-labelledby="pilotHeading">
         <div class="pilot-copy">
@@ -148,7 +152,7 @@
         </div>
       </section>
       <details id="pilot-review" class="pilot-review" open><summary>View my Bracket Battle picks</summary>
-      <div class="card">
+      <div class="card" id="bracketCard">
         <div class="bhead">
           <h2 class="sec-h" id="pilot-picks" tabindex="-1">Your bracket</h2>
           <div class="bhead-r">
@@ -159,6 +163,7 @@
         </div>
 
         <p class="sub bracket-definition">Tap who you think wins each game. <button class="link" id="introOpen" type="button" data-go="learn">How it works</button></p>
+        <p class="sub" id="fullPracticeScope" hidden>Practice only. Saved on this device.</p>
 
         <div class="bhead bracket-overview"><p class="sub">16 teams per group. One reaches the Final Four.</p></div>
         <div class="pills" role="tablist" id="btabs" aria-label="Bracket regions"></div>
@@ -231,7 +236,7 @@
   <button type="button" data-go="standings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11h5v10M10 21V4h5v17M15 21V8h5v13"/></svg><span>Leaderboard</span></button>
 </nav>
 
-<script src="js/zh-dictionary.js?v=manual-match"></script>
+<script src="js/zh-dictionary.js?v=full-practice"></script>
 <script src="js/logic.js?v=manual-match"></script>
 <script src="js/profiles.js"></script>
 <script src="js/players.js"></script>
@@ -243,8 +248,8 @@
 <script src="js/discovery.js?v=manual-match"></script>
 <script src="js/remote.js"></script>
 <script src="js/pilot-client.js?v=manual-match"></script>
-<script src="js/manual.js"></script>
-<script src="js/app.js?v=manual-match"></script>
+<script src="js/manual.js?v=full-practice"></script>
+<script src="js/app.js?v=full-practice"></script>
 <script src="js/locale.js?v=manual-match"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@ function navigateTo(tab, focus = true) {
   if (tab === 'bracket') store('bs-onboarding', { started: true });
   updateJourney(); renderAllLocal(); hideTeamPeek();
   if (focus) {
-    const heading = document.querySelector(`#v-${tab} h2`);
+    const heading = tab === 'bracket' && inPracticeGrid() ? $('pilot-picks') : document.querySelector(`#v-${tab} h2`);
     heading?.setAttribute('tabindex', '-1'); heading?.focus({ preventScroll: true });
     document.querySelector(`#v-${tab}`).scrollIntoView({ block: 'start' });
   }

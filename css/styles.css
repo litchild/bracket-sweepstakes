@@ -1425,6 +1425,9 @@ html:lang(zh) .j-num { line-height:.9; }
 .court-alum .alumni-face { width:46px; height:46px; flex:none; }
 .pick-sideline .link { min-height:44px; }
 .pilot-review > summary { font-weight:700; cursor:pointer; padding:15px 0; }
+.practice-overview { margin-bottom:22px; scroll-margin-top:24px; }
+.practice-overview > a { display:inline-block; margin-bottom:10px; }
+#openFullPractice { display:inline-flex; align-items:center; margin:0 0 10px; }
 @media (max-width:650px) {
   .pick-studio { grid-template-columns:minmax(0,1fr); gap:18px; scroll-margin-top:12px; }
   .pick-sideline { padding:0 4px; }
