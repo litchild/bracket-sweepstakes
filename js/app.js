@@ -315,17 +315,21 @@ function renderAllLocal() {
 function renderAll() { renderLive(); renderAllLocal(); }
 document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => navigateTo(t.dataset.tab)));
 
+const linkedSchool = openingMatch(new URLSearchParams(location.search).get("school"));
+const fullPracticeLink = location.hash === "#full-bracket";
 initManual();
 $("pilot-review").open = !locked() || location.hash === "#pilot-picks";
-if (locked() && location.hash === "#full-bracket") setPracticeGrid(true);
+if (locked() && (fullPracticeLink || (!linkedSchool && !["#practice-picks", "#pilot-picks"].includes(location.hash)))) {
+  setPracticeGrid(true);
+}
 window.addEventListener("hashchange", () => {
-  if (!locked() || !["#full-bracket", "#practice-picks", "#pilot-picks"].includes(location.hash)) return;
-  const full = location.hash === "#full-bracket";
+  if (!locked() || !["", "#full-bracket", "#practice-picks", "#pilot-picks"].includes(location.hash)) return;
+  const full = !location.hash || location.hash === "#full-bracket";
   if (full !== S.practiceGrid) setPracticeGrid(full);
   if (location.hash === "#pilot-picks") $("pilot-review").open = true;
   if (S.tab === "bracket") renderAllLocal();
   else navigateTo("bracket", false);
-  $(location.hash.slice(1)).scrollIntoView({block:"start"});
+  $(location.hash.slice(1))?.scrollIntoView({block:"start"});
 });
 $("pilot-review").addEventListener("toggle", () => {
   if (!$("pilot-review").open || !inPracticeGrid()) return;
@@ -336,5 +340,5 @@ $("pilot-review").addEventListener("toggle", () => {
 });
 initGuide();
 renderAll();
-if (inPracticeGrid()) requestAnimationFrame(() => $("full-bracket").scrollIntoView({block:"start"}));
+if (fullPracticeLink && inPracticeGrid()) requestAnimationFrame(() => $("full-bracket").scrollIntoView({block:"start"}));
 initPilot();

@@ -18,7 +18,7 @@ the organizer may release scores for decided games. Published scores never expos
 The organizer dashboard requires a high-entropy key. Only its SHA-256 digest belongs in Git.
 Deploy previews have their own store. Build with node scripts/build.mjs. Only dist/ is public.
 Record distinct browser visits, sessions, first picks, completions and durable entries. The public
-site omits Bilibili, ESPN and NYU branding. The live site is https://bracket-sweepstakes-otxt.netlify.app/. After the pilot closes, the bracket tab opens on a manual practice card with a link to the full practice bracket at `/#full-bracket`. The full and single-match views share a local draft independent of all contest drafts, entries, score releases and participation events. Keep the closed pilot and its leaderboard available. NBA alumni and school shortcuts should open one matchup without making picks. The native development app is a separate project and opens in Chinese on the same manual picking sequence.
+site omits Bilibili, ESPN and NYU branding. The live site is https://bracket-sweepstakes-otxt.netlify.app/. After the pilot closes, the homepage opens on the full practice bracket. Use `/#practice-picks` for the single-match experience or `/#full-bracket` to jump directly to the full practice bracket. Both views share a local draft independent of all contest drafts, entries, score releases and participation events. Keep the closed pilot and its leaderboard available. NBA alumni and school shortcuts should open one matchup without making picks. The native development app is a separate project and opens in Chinese on the same manual picking sequence.
 
 # Bracket Sweepstakes prototype
 
